@@ -39,8 +39,9 @@ const faqData = [
 ];
 
 export function ContactPage() {
-  const googleMapsLocationUrl = "https://maps.app.goo.gl/jAKxWiRwKeg3w2SDA?g_st=aw";
-  const googleMapsEmbedQuery = "GoAventra, Dehradun, Uttarakhand";
+  const googleMapsLocationUrl = "https://maps.app.goo.gl/1oT6voBjfTnL9AsU8";
+  const googleMapsEmbedQuery =
+    "Prem Tower, 75/1, Shiv Nagar, Araghar, Dalanwala, Dehradun, Uttarakhand 248001";
   const [formData, setFormData] = useState({
     name: "",
     email: "",
