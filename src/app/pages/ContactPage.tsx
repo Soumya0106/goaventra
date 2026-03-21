@@ -39,6 +39,8 @@ const faqData = [
 ];
 
 export function ContactPage() {
+  const googleMapsLocationUrl = "https://maps.app.goo.gl/jAKxWiRwKeg3w2SDA?g_st=aw";
+  const googleMapsEmbedQuery = "GoAventra, Dehradun, Uttarakhand";
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -166,13 +168,13 @@ export function ContactPage() {
                         Phone
                       </h3>
                       <a
-                        href="tel:+917060893636"
+                        href="tel:+917457042625"
                         className="text-gray-700 hover:text-[#FF6B35] transition-colors block"
                       >
                         +91 7457042625
                       </a>
                       <a
-                        href="tel:+917457042625"
+                        href="tel:+917060893636"
                         className="text-gray-700 hover:text-[#FF6B35] transition-colors block"
                       >
                         +91 7060893636
@@ -499,14 +501,28 @@ export function ContactPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="bg-gray-200 rounded-2xl h-96 flex items-center justify-center"
+            className="rounded-2xl overflow-hidden shadow-lg border border-gray-200"
           >
-            <div className="text-center text-gray-600">
-              <MapPin className="w-16 h-16 mx-auto mb-4 text-[#FF6B35]" />
-              <p className="text-lg">
-                Map Integration Available
-              </p>
-              <p className="text-sm">Dehradun, Uttarakhand</p>
+            <div className="h-96">
+              <iframe
+                title="GoAventra location map"
+                src={`https://www.google.com/maps?output=embed&q=${encodeURIComponent(googleMapsEmbedQuery)}`}
+                className="w-full h-full border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            </div>
+            <div className="bg-white px-5 py-4 border-t border-gray-200">
+              <a
+                href={googleMapsLocationUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-[#014D4E] hover:text-[#FF6B35] transition-colors"
+              >
+                <MapPin className="w-4 h-4" />
+                Open exact location in Google Maps
+              </a>
             </div>
           </motion.div>
         </div>
@@ -562,3 +578,4 @@ export function ContactPage() {
     </div>
   );
 }
+
