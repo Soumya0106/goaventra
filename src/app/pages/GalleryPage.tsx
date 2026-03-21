@@ -49,6 +49,36 @@ const galleryImages = [
 export function GalleryPage() {
   useEffect(() => {
     document.title = "Gallery | GoAventra";
+
+    const scriptId = "instagram-embed-script";
+    const processEmbeds = () => {
+      const instgrm = (window as Window & {
+        instgrm?: { Embeds?: { process?: () => void } };
+      }).instgrm;
+
+      instgrm?.Embeds?.process?.();
+    };
+
+    const existingScript = document.getElementById(scriptId) as HTMLScriptElement | null;
+
+    if (!existingScript) {
+      const script = document.createElement("script");
+      script.id = scriptId;
+      script.async = true;
+      script.src = "https://www.instagram.com/embed.js";
+      script.onload = processEmbeds;
+      document.body.appendChild(script);
+    } else {
+      existingScript.addEventListener("load", processEmbeds, { once: true });
+    }
+
+    processEmbeds();
+    const timeout = window.setTimeout(processEmbeds, 500);
+
+    return () => {
+      window.clearTimeout(timeout);
+      existingScript?.removeEventListener("load", processEmbeds);
+    };
   }, []);
 
   return (
@@ -142,7 +172,7 @@ export function GalleryPage() {
         </div>
       </section>
 
-      {/* Instagram Embed Placeholder */}
+      {/* Instagram Embed */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
@@ -153,20 +183,81 @@ export function GalleryPage() {
             className="text-center"
           >
             <h2 className="text-3xl md:text-4xl text-[#014D4E] mb-8">Latest Instagram Posts</h2>
-            <div className="bg-gradient-to-br from-purple-100 to-pink-100 rounded-2xl p-12 border-2 border-dashed border-purple-300">
-              <Instagram className="w-16 h-16 text-purple-500 mx-auto mb-4" />
-              <p className="text-gray-700 text-lg mb-4">
-                View our latest posts and stories on Instagram
-              </p>
-              <a
-                href="https://instagram.com/goaventra"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center bg-gradient-to-r from-purple-500 to-pink-500 text-white px-8 py-3 rounded-full hover:from-purple-600 hover:to-pink-600 transition-all"
-              >
-                Visit @goaventra
-                <ExternalLink className="w-5 h-5 ml-2" />
-              </a>
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-lg">
+                <blockquote
+                  className="instagram-media"
+                  data-instgrm-captioned
+                  data-instgrm-permalink="https://www.instagram.com/p/DVywjw1IFsI/"
+                  data-instgrm-version="14"
+                  style={{
+                    background: "#FFF",
+                    border: 0,
+                    margin: "0 auto",
+                    maxWidth: 540,
+                    minWidth: 326,
+                    width: "100%",
+                  }}
+                >
+                  <a
+                    href="https://www.instagram.com/p/DVywjw1IFsI/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View this post on Instagram
+                  </a>
+                </blockquote>
+              </div>
+
+              <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-lg">
+                <blockquote
+                  className="instagram-media"
+                  data-instgrm-captioned
+                  data-instgrm-permalink="https://www.instagram.com/reel/DUlo9rZEy04/"
+                  data-instgrm-version="14"
+                  style={{
+                    background: "#FFF",
+                    border: 0,
+                    margin: "0 auto",
+                    maxWidth: 540,
+                    minWidth: 326,
+                    width: "100%",
+                  }}
+                >
+                  <a
+                    href="https://www.instagram.com/reel/DUlo9rZEy04/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View this reel on Instagram
+                  </a>
+                </blockquote>
+              </div>
+
+              <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-lg">
+                <blockquote
+                  className="instagram-media"
+                  data-instgrm-captioned
+                  data-instgrm-permalink="https://www.instagram.com/reel/DUil_9xEiLQ/"
+                  data-instgrm-version="14"
+                  style={{
+                    background: "#FFF",
+                    border: 0,
+                    margin: "0 auto",
+                    maxWidth: 540,
+                    minWidth: 326,
+                    width: "100%",
+                  }}
+                >
+                  <a
+                    href="https://www.instagram.com/reel/DUil_9xEiLQ/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View this reel on Instagram
+                  </a>
+                </blockquote>
+              </div>
             </div>
           </motion.div>
         </div>
