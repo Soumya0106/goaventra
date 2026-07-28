@@ -258,10 +258,6 @@ export function PackageModal({ package: pkg, isOpen, onClose }: PackageModalProp
                       <a href="tel:+917819812625" className="hover:text-[#FF6B35] transition-colors">
                         +91 7819812625
                       </a>
-                      <span className="text-gray-400">|</span>
-                      <a href="tel:+917819812625" className="hover:text-[#FF6B35] transition-colors">
-                        +91 7819812625
-                      </a>
                     </div>
                   </div>
                 </div>

@@ -174,12 +174,6 @@ export function ContactPage() {
                       >
                         +91 7819812625
                       </a>
-                      <a
-                        href="tel:+917819812625"
-                        className="text-gray-700 hover:text-[#FF6B35] transition-colors block"
-                      >
-                        +91 7819812625
-                      </a>
                       <p className="text-sm text-gray-500 mt-1">
                         Mon-Sat: 9 AM - 8 PM
                       </p>
