@@ -187,16 +187,16 @@ export function Footer() {
                 <Phone className="w-5 h-5 text-[#FF6B35] mt-0.5 flex-shrink-0" />
                 <div className="space-y-1">
                   <a
-                    href="tel:+917819812625"
-                    className="text-gray-300 hover:text-[#FF6B35] transition-colors block"
-                  > 
-                    +91 7819812625
-                  </a>
-                  <a
                     href="tel:+917457042625"
                     className="text-gray-300 hover:text-[#FF6B35] transition-colors block"
                   >
                     +91 7457042625
+                  </a>
+                  <a
+                    href="tel:+917819812625"
+                    className="text-gray-300 hover:text-[#FF6B35] transition-colors block"
+                  > 
+                    +91 7819812625
                   </a>
                 </div>
               </li>
