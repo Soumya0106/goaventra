@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 export function FloatingWhatsApp() {
   return (
     <motion.a
-      href="https://wa.me/917060893636?text=Hi%2C%20I%27m%20interested%20in%20booking%20a%20tour%20package"
+      href="https://wa.me/917819812625"
       target="_blank"
       rel="noopener noreferrer"
       className="group fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] bg-[#25D366] text-white rounded-full p-3 sm:p-4 shadow-2xl hover:bg-[#20BA5A] transition-colors z-30 flex items-center justify-center"

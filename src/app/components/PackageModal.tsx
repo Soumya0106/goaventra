@@ -233,7 +233,7 @@ export function PackageModal({ package: pkg, isOpen, onClose }: PackageModalProp
                     </div>
                     <div className="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
                       <a
-                        href="https://wa.me/917060893636"
+                      href="https://wa.me/917819812625"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex items-center justify-center gap-2 bg-[#FF6B35] hover:bg-[#ff5722] text-white px-8 py-4 rounded-full transition-colors text-lg whitespace-nowrap"
@@ -255,12 +255,12 @@ export function PackageModal({ package: pkg, isOpen, onClose }: PackageModalProp
                   <div className="mt-6 pt-6 border-t border-white/20 text-center">
                     <p className="text-gray-200 mb-2">Have questions? Call us directly:</p>
                     <div className="flex flex-wrap items-center justify-center gap-4">
-                      <a href="tel:+917060893636" className="hover:text-[#FF6B35] transition-colors">
-                        +91 7060893636
+                      <a href="tel:+917819812625" className="hover:text-[#FF6B35] transition-colors">
+                        +91 7819812625
                       </a>
                       <span className="text-gray-400">|</span>
-                      <a href="tel:+917457042625" className="hover:text-[#FF6B35] transition-colors">
-                        +91 7457042625
+                      <a href="tel:+917819812625" className="hover:text-[#FF6B35] transition-colors">
+                        +91 7819812625
                       </a>
                     </div>
                   </div>
@@ -279,4 +279,3 @@ export function PackageModal({ package: pkg, isOpen, onClose }: PackageModalProp
     </>
   );
 }
-

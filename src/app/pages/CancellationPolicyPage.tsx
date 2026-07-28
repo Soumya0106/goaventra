@@ -378,7 +378,7 @@ export function CancellationPolicyPage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href="https://wa.me/917060893636"
+              href="https://wa.me/917819812625"
               target="_blank"
               rel="noopener noreferrer"
               className="bg-[#25D366] text-white px-6 py-3 rounded-lg hover:bg-[#128C7E] transition-colors font-semibold"
@@ -386,7 +386,7 @@ export function CancellationPolicyPage() {
               WhatsApp Us
             </a>
             <a
-              href="https://wa.me/917060893636?text=Hi%20GoAventra%2C%20I%20have%20a%20question%20about%20your%20cancellation%20policy."
+              href="https://wa.me/917819812625"
               target="_blank"
               rel="noopener noreferrer"
               className="bg-[#FF6B35] text-white px-6 py-3 rounded-lg hover:bg-[#E55A25] transition-colors font-semibold"

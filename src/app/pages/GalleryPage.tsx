@@ -314,7 +314,7 @@ export function GalleryPage() {
               Join our next trip and share your adventure with the world!
             </p>
             <a
-              href="https://wa.me/917060893636"
+              href="https://wa.me/917819812625"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center bg-[#FF6B35] text-white px-8 py-4 rounded-full text-lg hover:bg-[#ff5722] transition-colors"

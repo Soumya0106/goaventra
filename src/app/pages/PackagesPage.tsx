@@ -130,7 +130,7 @@ export function PackagesPage() {
 
     try {
       const message = `*New Package Inquiry from GoAventra Website*\n\n*Name:* ${formData.name}\n*Email:* ${formData.email}\n*Phone:* ${formData.phone}\n*Package:* ${formData.package || "Not specified"}\n*Preferred Travel Date:* ${formData.travelDate || "Not specified"}\n*Travelers:* ${formData.travelers || "Not specified"}\n*Custom Package / Destination:* ${formData.customPackage || "Not specified"}\n*Message:* ${formData.message}`;
-      const whatsappUrl = `https://wa.me/917060893636?text=${encodeURIComponent(message)}`;
+      const whatsappUrl = `https://wa.me/917819812625?text=${encodeURIComponent(message)}`;
 
       window.open(whatsappUrl, "_blank");
 
@@ -507,7 +507,7 @@ export function PackagesPage() {
                       dream vacation.
                     </p>
                     <a
-                      href="https://wa.me/917060893636"
+                      href="https://wa.me/917819812625"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center bg-[#FF6B35] text-white px-8 py-4 rounded-full text-lg hover:bg-[#ff5722] transition-colors"

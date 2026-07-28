@@ -81,7 +81,7 @@ export function InquiryPage() {
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const message = `*Package Inquiry from GoAventra Website*\n\n*Name:* ${formData.name}\n*Phone:* ${formData.phone}\n*Email:* ${formData.email}\n*Number of People:* ${formData.travelers}\n*Package Type:* ${formData.packageName}\n*Pickup Point:* ${formData.pickupPoint}\n*Preferred Departure Date:* ${formData.departureDate}\n*Special Requests:* ${formData.specialRequests || "None"}`;
-    window.open(`https://wa.me/917060893636?text=${encodeURIComponent(message)}`, "_blank");
+    window.open(`https://wa.me/917819812625?text=${encodeURIComponent(message)}`, "_blank");
   };
 
   return (

@@ -174,7 +174,7 @@ export function HomePage() {
   const handleQuoteSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const message = `*Quote Request from GoAventra Website*\n\n*Name:* ${quoteForm.name}\n*Phone:* ${quoteForm.phone}\n*Preferred Destination:* ${quoteForm.destination || "Not specified"}\n*Travelers:* ${quoteForm.travelers || "Not specified"}\n*Message:* ${quoteForm.message || "Not specified"}`;
-    window.open(`https://wa.me/917060893636?text=${encodeURIComponent(message)}`, "_blank");
+    window.open(`https://wa.me/917819812625?text=${encodeURIComponent(message)}`, "_blank");
     setQuoteForm({
       name: "",
       phone: "",
@@ -277,7 +277,7 @@ export function HomePage() {
                 <ArrowRight className="ml-2 w-4 h-4" />
               </Link>
               <a
-                href="https://wa.me/917060893636"
+                href="https://wa.me/917819812625"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-white/15 backdrop-blur-md text-white border border-white/30 h-12 md:h-14 px-6 md:px-8 rounded-full flex items-center justify-center text-sm md:text-base font-semibold hover:bg-white/25 active:bg-white/25 transition-all"
@@ -613,7 +613,7 @@ export function HomePage() {
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Link>
               <a
-                href="https://wa.me/917060893636"
+                href="https://wa.me/917819812625"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-[#25D366] text-white min-h-[50px] h-12 px-8 rounded-full text-base font-semibold hover:bg-[#20ba5a] active:bg-[#20ba5a] transition-all flex items-center justify-center flex-1 shadow-lg shadow-[#25D366]/30 hover:shadow-xl hover:-translate-y-0.5"

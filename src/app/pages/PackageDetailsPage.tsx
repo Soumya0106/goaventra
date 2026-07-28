@@ -448,7 +448,7 @@ export function PackageDetailsPage() {
               </div>
               <div className="p-6 space-y-4">
                 <a
-                  href="https://wa.me/917060893636"
+                  href="https://wa.me/917819812625"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full inline-flex items-center justify-center bg-[#FF6B35] text-white py-3 rounded-lg hover:bg-[#ff5722] transition-colors"

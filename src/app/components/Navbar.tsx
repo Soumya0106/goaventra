@@ -229,13 +229,13 @@ export function Navbar() {
               </button>
             )}
             <a
-              href="tel:+917060893636"
+              href="tel:+917819812625"
               className="flex items-center gap-2 text-[#014D4E] hover:text-[#FF6B35] transition-colors font-medium px-2"
             >
               <Phone className="w-5 h-5" />
             </a>
             <a
-              href="https://wa.me/917060893636"
+              href="https://wa.me/917819812625"
               target="_blank"
               rel="noopener noreferrer"
               className="bg-[#FF6B35] text-white px-6 py-2 rounded-full hover:bg-[#ff5722] transition-colors"
@@ -455,13 +455,13 @@ export function Navbar() {
                 className="flex gap-3 pt-2"
               >
                 <a
-                  href="tel:+917060893636"
+                  href="tel:+917819812625"
                   className="flex-1 flex items-center justify-center gap-2 border border-[#014D4E] text-[#014D4E] px-4 py-2 rounded-md hover:bg-[#014D4E] hover:text-white transition-colors"
                 >
                   <Phone className="w-4 h-4" />
                 </a>
                 <a
-                  href="https://wa.me/917060893636"
+                  href="https://wa.me/917819812625"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-1 text-center bg-[#FF6B35] text-white px-4 py-2 rounded-md hover:bg-[#ff5722] transition-colors"

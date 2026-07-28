@@ -239,7 +239,7 @@ export function CharDhamPage() {
       : formData.departure;
 
     const whatsappMessage = `Hi GoAventra! I'm interested in *${packageNames[formData.packageType as keyof typeof packageNames]}*.\\n\\n*Full Name:* ${formData.name}\\n*Email:* ${formData.email || 'Not provided'}\\n*Phone:* ${formData.phone}\\n*Number of People:* ${formData.adults}\\n*Preferred Departure Date:* ${formattedDeparture}\\n*Pickup Point:* ${formData.pickupPoint}\\n*Special Requests:* ${formData.message || "None"}`;
-    window.open(`https://wa.me/917060893636?text=${encodeURIComponent(whatsappMessage)}`, '_blank');
+    window.open(`https://wa.me/917819812625?text=${encodeURIComponent(whatsappMessage)}`, '_blank');
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -615,7 +615,7 @@ export function CharDhamPage() {
               Reserve your seat today and experience a peaceful, well-planned pilgrimage.
             </p>
             <a
-              href="https://wa.me/917060893636?text=Hi%2C%20I%27m%20interested%20in%20Char%20Dham"
+              href="https://wa.me/917819812625"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center bg-[#FF6B35] text-white h-14 px-8 rounded-full text-base font-semibold hover:bg-[#ff5722] transition-all shadow-lg shadow-[#FF6B35]/30 hover:shadow-xl hover:-translate-y-0.5"

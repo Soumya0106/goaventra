@@ -187,16 +187,16 @@ export function Footer() {
                 <Phone className="w-5 h-5 text-[#FF6B35] mt-0.5 flex-shrink-0" />
                 <div className="space-y-1">
                   <a
-                    href="tel:+917060893636"
+                    href="tel:+917819812625"
                     className="text-gray-300 hover:text-[#FF6B35] transition-colors block"
                   > 
-                    +91 7457042625
+                    +91 7819812625
                   </a>
                   <a
-                    href="tel:+917457042625"
+                    href="tel:+917819812625"
                     className="text-gray-300 hover:text-[#FF6B35] transition-colors block"
                   >
-                    +91 7060893636
+                    +91 7819812625
                   </a>
                 </div>
               </li>
@@ -204,7 +204,7 @@ export function Footer() {
                 <Mail className="w-5 h-5 text-[#FF6B35] mt-0.5 flex-shrink-0" />
                 <div>
                   <a
-                    href="https://wa.me/917060893636?text=Hi%20GoAventra%2C%20I%20want%20to%20inquire%20about%20a%20tour%20package."
+                    href="https://wa.me/917819812625"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-gray-300 hover:text-[#FF6B35] transition-colors"

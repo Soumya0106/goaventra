@@ -132,7 +132,7 @@ export function InquiryModal({ isOpen, onClose, packageName = "", pickup = "" }:
       : formData.departureDate;
       
     const message = `*Package Inquiry from GoAventra Website*\n\n*Name:* ${formData.name}\n*Phone:* ${formData.phone}\n*Email:* ${formData.email || "Not Provided"}\n*Number of People:* ${formData.travelers}\n*Package Type:* ${formData.packageName}\n*Pickup Point:* ${formData.pickupPoint}\n*Preferred Departure Date:* ${formattedDeparture}\n*Special Requests:* ${formData.specialRequests || "None"}`;
-    window.open(`https://wa.me/917060893636?text=${encodeURIComponent(message)}`, "_blank");
+    window.open(`https://wa.me/917819812625?text=${encodeURIComponent(message)}`, "_blank");
     onClose();
   };
 

@@ -90,7 +90,7 @@ export function ContactPage() {
 
     try {
       const message = `*New Inquiry from GoAventra Website*\n\n*Name:* ${formData.name}\n*Email:* ${formData.email || "Not Provided"}\n*Phone:* ${formData.phone}\n*Subject:* ${formData.subject}\n*Message:* ${formData.message}`;
-      const whatsappUrl = `https://wa.me/917060893636?text=${encodeURIComponent(message)}`;
+      const whatsappUrl = `https://wa.me/917819812625?text=${encodeURIComponent(message)}`;
       
       window.open(whatsappUrl, "_blank");
 
@@ -169,16 +169,16 @@ export function ContactPage() {
                         Phone
                       </h3>
                       <a
-                        href="tel:+917457042625"
+                        href="tel:+917819812625"
                         className="text-gray-700 hover:text-[#FF6B35] transition-colors block"
                       >
-                        +91 7457042625
+                        +91 7819812625
                       </a>
                       <a
-                        href="tel:+917060893636"
+                        href="tel:+917819812625"
                         className="text-gray-700 hover:text-[#FF6B35] transition-colors block"
                       >
-                        +91 7060893636
+                        +91 7819812625
                       </a>
                       <p className="text-sm text-gray-500 mt-1">
                         Mon-Sat: 9 AM - 8 PM
@@ -195,12 +195,12 @@ export function ContactPage() {
                         WhatsApp
                       </h3>
                       <a
-                        href="https://wa.me/917060893636?text=Hi%20GoAventra%2C%20I%20want%20to%20inquire%20about%20a%20tour%20package."
+                        href="https://wa.me/917819812625"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-gray-700 hover:text-[#FF6B35] transition-colors"
                       >
-                        +91 7060893636
+                        +91 7819812625
                       </a>
                       <p className="text-sm text-gray-500 mt-1">
                         Quick response during business hours
@@ -274,7 +274,7 @@ export function ContactPage() {
                   Get instant response on WhatsApp
                 </p>
                 <a
-                  href="https://wa.me/917060893636?text=Hi%20GoAventra%2C%20I%27d%20like%20to%20inquire%20about%20your%20tour%20packages"
+                  href="https://wa.me/917819812625"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="block w-full bg-white text-[#25D366] py-3 rounded-lg text-center hover:bg-gray-100 transition-colors"
@@ -479,12 +479,12 @@ export function ContactPage() {
               <p className="text-[#014D4E] text-lg font-medium">
                 For business inquiries, message us on WhatsApp:{" "}
                 <a
-                  href="https://wa.me/917060893636?text=Hi%20GoAventra%2C%20I%20have%20a%20business%20inquiry."
+                  href="https://wa.me/917819812625"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[#FF6B35] hover:underline ml-1"
                 >
-                  +91 7060893636
+                  +91 7819812625
                 </a>
               </p>
             </div>
