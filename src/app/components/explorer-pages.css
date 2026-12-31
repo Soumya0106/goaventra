@@ -1,0 +1,122 @@
+.journal .vista .intro {
+  max-width: 620px;
+  line-height: 1.6;
+  margin: 18px 0 0;
+  text-wrap: pretty;
+}
+.journal .vista > img { object-position: 50% 46% }
+.journal .vista:after {
+  background: linear-gradient(90deg, #041f22e6, #04212391 50%, #041f2220);
+}
+.journal .vista .actions { margin-top: 28px }
+.journal .vista .actions button { display: flex; gap: 8px; align-items: center }
+.journal.missing .vista { min-height: 68vh }
+.journal > section > .max-w-7xl { width: min(89%, 1216px); padding-inline: 0 }
+.journal > section { padding-block: clamp(40px, 5vw, 80px) }
+.journal :is(h1, h2, h3) { text-wrap: balance }
+.journal :is(.grid > *, article) { min-width: 0 }
+.journal :is(.paper, .chapter, .rounded-2xl.bg-white) {
+  border: 1px solid #e6e6de;
+  box-shadow: 0 10px 32px #073d3909;
+  border-radius: 18px;
+}
+.journal :is(.paper, .chapter) { padding: clamp(20px, 3vw, 44px); background: white }
+.journal .request { max-width: 960px; position: relative; margin: -38px auto 72px }
+.journal.inquiry .vista { padding-bottom: 95px }
+.journal form :is(input, textarea, select) {
+  background-color: #fcfbf8;
+  border: 1px solid #d7ded9;
+  border-radius: 11px;
+  color: #063d3b;
+  font-size: 16px;
+  max-width: 100%;
+}
+.journal form :is(input, textarea, select):focus {
+  border-color: #12605e;
+  box-shadow: 0 0 0 3px #12605e20;
+}
+.journal form label { font-size: 14px; color: #173f3c; font-weight: 600 }
+.journal form button[type="submit"] {
+  background: #ff895b;
+  color: #162f2d;
+  font-weight: 600;
+  box-shadow: none;
+  max-width: 100%;
+}
+.journal form button[type="submit"]:hover { background: #ffa17d }
+.journal .photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: clamp(220px, 19vw, 310px);
+  gap: 16px;
+}
+.journal .photo-grid > :is(:first-child,:last-child) { grid-column: span 2; grid-row: span 2 }
+.journal .reading {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(24px, 5vw, 72px);
+  padding-block: 52px;
+  overflow-wrap: anywhere;
+}
+.reading aside { position: sticky; top: 108px }
+.reading .contents { display: grid; font-size: 15px }
+.contents a { padding: 12px 0; border-bottom: 1px solid #dce3dd }
+.contents a:hover { color: #a53c18 }
+.reading section { scroll-margin-top: 104px; margin-bottom: 28px }
+.journal .chapter h2 { font-size: clamp(25px, 2.4vw, 36px) }
+.journal .chapter { line-height: 1.75 }
+.journal .chapter svg { flex-shrink: 0 }
+.journal .chapter > div:first-child svg { color: #b04b26; width: 25px }
+.reading section:target .chapter { border-color: #d38762 }
+@media (prefers-reduced-motion: no-preference) {
+  .journal .request .paper { animation: explorer-rise .45s .15s backwards }
+  .journal .contents a, .journal form button {
+    transition: color .22s, background-color .22s, transform .22s;
+  }
+  .journal .contents a:hover { transform: translateX(3px) }
+  .journal form button:active { transform: scale(.985) }
+  @supports (animation-timeline: view()) {
+    .journal .chapter {
+      animation: explorer-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 12%;
+    }
+  }
+}
+@media (max-width: 900px) {
+  .journal .reading { grid-template-columns: minmax(0, 1fr); padding-block: 32px }
+  .reading aside { position: static }
+  .journal .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .journal .photo-grid > :is(:first-child,:last-child) { grid-row: auto }
+}
+@media (max-width: 640px) {
+  .journal .vista:after { background: linear-gradient(90deg, #041f22ce, #041f2266) }
+  .journal .vista.compact h1 { font-size: clamp(35px, 9vw, 48px) }
+  .journal .vista.compact { min-height: 265px }
+  .journal .photo-grid { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 255px }
+  .journal .photo-grid > :is(:first-child,:last-child) { grid-column: auto }
+  .journal .rounded-2xl.p-8, .journal .reading .p-8 { padding: 20px }
+  .journal .chapter .p-6 { padding: 14px }
+  .journal .chapter .ml-11 { margin-left: 0 }
+  .journal form button[type="submit"] { padding-inline: 18px; width: 100% }
+  .journal .reading .contents { font-size: 14px }
+  .journal .contents a { padding: 9px 0 }
+}
+
+/* Instagram replaces each quote with an iframe and adds inline dimensions. */
+.journal .instagram-media {
+  min-width: 0 !important;
+  max-width: min(100%, 540px) !important;
+  width: 100% !important;
+  margin-inline: auto !important;
+}
+.journal .chapter .bg-blue-50 { background: #f0f5f2 }
+.journal .chapter .border-blue-500 { border-color: #12605e }
+@media (min-width: 641px) and (max-width: 900px) {
+  .journal .photo-grid > :last-child { grid-column: auto }
+}
+@media (max-width: 380px) {
+  .journal .vista.compact h1 { font-size: 32px }
+  .journal.chardham, .journal form, .journal.contact { overflow-wrap: anywhere }
+}

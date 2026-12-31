@@ -1,242 +1,64 @@
 import { Link } from "react-router-dom";
-import {
-  Phone,
-  Mail,
-  MapPin,
-  Instagram,
-  Facebook,
-  Twitter,
-} from "lucide-react";
-import logo from "../../../Remove background fr.png";
+import { ArrowUp, Facebook, Instagram, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { logo } from "../lib/images";
+import { analyticsConfigured } from "../lib/analytics";
+import { REOPEN_CONSENT } from "./AnalyticsConsent";
+
+const groups = [
+  { heading: "Explore", links: [
+    ["Tour packages", "/packages"], ["Across India", "/packages?type=domestic"],
+    ["International", "/packages?type=international"], ["Char Dham Yatra", "/chardham-yatra"],
+    ["Travel gallery", "/gallery"],
+  ] },
+  { heading: "GoAventra", links: [
+    ["About us", "/about"], ["Group tours", "/packages?search=group"],
+    ["Corporate trips", "/packages?search=corporate"], ["Spiritual tours", "/packages?search=spiritual"],
+    ["Contact us", "/contact"], ["Plan a trip", "/inquiry"],
+  ] },
+];
 
 export function Footer() {
   return (
-    <footer className="bg-[#014D4E] text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {/* Brand */}
-          <div>
-            <div className="mb-4 bg-white p-2 rounded-lg w-fit">
-              <img
-                src={logo}
-                alt="GoAventra - Where Adventure begins!"
-                className="h-16 w-auto object-contain"
-              />
-            </div>
-            <p className="text-gray-300 mb-4">
-              Your trusted travel partner for spiritual,
-              adventure, and corporate tours across India and
-              the world.
-            </p>
-            <div className="flex space-x-4">
-              <a
-                href="https://instagram.com/goaventra"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-[#FF6B35] transition-colors"
-              >
-                <Instagram className="w-5 h-5" />
-              </a>
-              <a
-                href="https://www.facebook.com/GoAventra/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-[#FF6B35] transition-colors"
-              >
-                <Facebook className="w-5 h-5" />
-              </a>
-              <a
-                href="#"
-                className="hover:text-[#FF6B35] transition-colors"
-              >
-                <Twitter className="w-5 h-5" />
-              </a>
-            </div>
-          </div>
-
-          {/* Quick Links */}
-          <div>
-            <h3 className="text-lg font-semibold mb-4">
-              Quick Links
-            </h3>
-            <ul className="space-y-2">
-              <li>
-                <Link
-                  to="/"
-                  className="text-gray-300 hover:text-[#FF6B35] transition-colors"
-                  onClick={() => window.scrollTo(0, 0)}
-                >
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/packages"
-                  className="text-gray-300 hover:text-[#FF6B35] transition-colors"
-                  onClick={() => window.scrollTo(0, 0)}
-                >
-                  Tour Packages
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/about"
-                  className="text-gray-300 hover:text-[#FF6B35] transition-colors"
-                  onClick={() => window.scrollTo(0, 0)}
-                >
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/contact"
-                  className="text-gray-300 hover:text-[#FF6B35] transition-colors"
-                  onClick={() => window.scrollTo(0, 0)}
-                >
-                  Contact
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/cancellation-policy"
-                  className="text-gray-300 hover:text-[#FF6B35] transition-colors"
-                  onClick={() => window.scrollTo(0, 0)}
-                >
-                  Cancellation Policy
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/terms-and-conditions"
-                  className="text-gray-300 hover:text-[#FF6B35] transition-colors"
-                  onClick={() => window.scrollTo(0, 0)}
-                >
-                  Terms & Conditions
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Our Services */}
-          <div>
-            <h3 className="text-lg font-semibold mb-4">
-              Our Services
-            </h3>
-            <ul className="space-y-2 text-gray-300">
-              <li>
-                <Link
-                  to="/packages"
-                  className="hover:text-[#FF6B35] transition-colors"
-                >
-                  Group Tours
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/packages"
-                  className="hover:text-[#FF6B35] transition-colors"
-                >
-                  Corporate Trips
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/packages"
-                  className="hover:text-[#FF6B35] transition-colors"
-                >
-                  Spiritual Tours
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/chardham-yatra"
-                  className="hover:text-[#FF6B35] transition-colors"
-                  onClick={() => window.scrollTo(0, 0)}
-                >
-                  Chardham Packages
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/packages?type=domestic"
-                  className="hover:text-[#FF6B35] transition-colors"
-                  onClick={() => window.scrollTo(0, 0)}
-                >
-                  Domestic Packages
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/packages?type=international"
-                  className="hover:text-[#FF6B35] transition-colors"
-                  onClick={() => window.scrollTo(0, 0)}
-                >
-                  International Packages
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Contact Info */}
-          <div>
-            <h3 className="text-lg font-semibold mb-4">
-              Contact Us
-            </h3>
-            <ul className="space-y-3">
-              <li className="flex items-start space-x-3">
-                <Phone className="w-5 h-5 text-[#FF6B35] mt-0.5 flex-shrink-0" />
-                <div className="space-y-1">
-                  <a
-                    href="tel:+917457042625"
-                    className="text-gray-300 hover:text-[#FF6B35] transition-colors block"
-                  >
-                    +91 7457042625
-                  </a>
-                  <a
-                    href="tel:+917819812625"
-                    className="text-gray-300 hover:text-[#FF6B35] transition-colors block"
-                  > 
-                    +91 7819812625
-                  </a>
-                </div>
-              </li>
-              <li className="flex items-start space-x-3">
-                <Mail className="w-5 h-5 text-[#FF6B35] mt-0.5 flex-shrink-0" />
-                <div>
-                  <a
-                    href="https://wa.me/917819812625"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-gray-300 hover:text-[#FF6B35] transition-colors"
-                  >
-                    WhatsApp Inquiry
-                  </a>
-                </div>
-              </li>
-              <li className="flex items-start space-x-3">
-                <MapPin className="w-5 h-5 text-[#FF6B35] mt-0.5 flex-shrink-0" />
-                <div className="text-gray-300 space-y-2">
-                  <div>
-                    <span className="text-white font-medium text-sm">Head Office</span>
-                    <p>Dehradun, Uttarakhand</p>
-                  </div>
-                  <div>
-                    <span className="text-white font-medium text-sm">Branch Offices</span>
-                    <p>Noida, Uttar Pradesh</p>
-                    <p>Haridwar, Uttarakhand</p>
-                  </div>
-                </div>
-              </li>
-            </ul>
+    <footer className="site-footer">
+      <div className="footer-grid">
+        <div className="footer-brand">
+          <Link to="/" className="brand-mark" onClick={() => window.scrollTo(0, 0)}>
+            <img src={logo} alt="GoAventra home" width={360} height={240}/>
+          </Link>
+          <p>Handpicked holidays, pilgrimages and group journeys across India and beyond.</p>
+          <div className="socials">
+            <a href="https://instagram.com/goaventra" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Instagram size={19}/></a>
+            <a href="https://www.facebook.com/GoAventra/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><Facebook size={18}/></a>
           </div>
         </div>
-
-        <div className="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
-          <p>
-            &copy; 2026 GoAventra. All rights reserved. | MSME
-            Registered Travel Company
-          </p>
+        {groups.map(group => (
+          <div key={group.heading}>
+            <h3>{group.heading}</h3>
+            {group.links.map(([name, path]) => <Link key={path} to={path} onClick={() => window.scrollTo(0, 0)}>{name}</Link>)}
+          </div>
+        ))}
+        <div className="footer-contact">
+          <h3>Get in touch</h3>
+          <div><Phone size={17}/><div>
+            <a href="tel:+917457042625">+91 7457042625</a>
+            <a href="tel:+917819812625">+91 7819812625</a>
+          </div></div>
+          <a href="mailto:booking@goaventra.com"><Mail size={18}/> booking@goaventra.com</a>
+          <a href="https://wa.me/917819812625" target="_blank" rel="noopener noreferrer">
+            <MessageCircle size={18}/> Chat on WhatsApp
+          </a>
+          <div><MapPin size={18}/><div>
+            <p>Head office · Dehradun, Uttarakhand</p>
+            <p>Branches · Noida, Uttar Pradesh<br/>and Haridwar, Uttarakhand</p>
+          </div></div>
         </div>
+      </div>
+      <div className="footer-base">
+        <p>© {new Date().getFullYear()} GoAventra · MSME registered travel company</p>
+        <Link to="/terms-and-conditions">Terms &amp; conditions</Link>
+        <Link to="/cancellation-policy">Cancellation policy</Link>
+        {analyticsConfigured && <button type="button" onClick={() => window.dispatchEvent(new Event(REOPEN_CONSENT))}>Analytics preferences</button>}
+        <button aria-label="Back to top" onClick={() => window.scrollTo(0, 0)}><ArrowUp size={18}/></button>
       </div>
     </footer>
   );

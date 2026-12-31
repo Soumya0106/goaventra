@@ -56,6 +56,10 @@ const defaultFaqs: PackageFaq[] = [
   },
 ];
 
+// Prices live in packages.ts only, so that the pages cannot contradict each other.
+const priceAnswer =
+  "The price per person depends on group size and dates. The current listed rate is shown in the price box on this page.";
+
 const detailsBySlug: Record<
   string,
   Omit<PackageDetailsContent, "slug">
@@ -77,7 +81,7 @@ const detailsBySlug: Record<
     bestSeason: "April to June",
     highlights: [
       "Route covers Yamunotri, Gangotri, Kedarnath, and Badrinath",
-      "Best rate offered: INR 2,40,000 per person (all inclusive)",
+      "All-inclusive per-person package",
       "Priority/VIP darshan at all four shrines",
       "Complimentary Dehradun arrival-night stay with breakfast and dinner",
       "Palki/Pony at Yamunotri and shuttle helicopter tickets for Kedarnath",
@@ -143,7 +147,7 @@ const detailsBySlug: Record<
       {
         question: "What is the package cost for Chardham by helicopter?",
         answer:
-          "The quoted package price is INR 2,40,000 per person on all-inclusive basis, subject to operator and departure availability.",
+          priceAnswer,
       },
       {
         question: "Is this 4 nights/5 days or 5 nights/6 days?",
@@ -162,7 +166,7 @@ const detailsBySlug: Record<
       },
     ],
   },
-  "chardham-yatra-by-helicopter-may-june-2026": {
+  "chardham-yatra-by-helicopter": {
     travelStyles: ["Spiritual", "Pilgrimage", "Helicopter Tour", "Premium"],
     facilities: ["Helicopter Transfers", "VIP Darshan", "All Meals", "Dedicated Escort"],
     pickup: "Dehradun Airport / Railway Station",
@@ -170,7 +174,7 @@ const detailsBySlug: Record<
     highlights: [
       "Duration: 4 Nights / 5 Days (operational flow: 5 Nights / 6 Days)",
       "Route: Yamunotri - Gangotri - Kedarnath - Badrinath",
-      "Best Rate Offered: INR 2,40,000 per person (all inclusive)",
+      "All-inclusive per-person package",
       "Reliable, transparent, and end-to-end assisted Chardham experience",
     ],
     includes: [
@@ -234,7 +238,7 @@ const detailsBySlug: Record<
       {
         question: "What is the package price for this helicopter yatra?",
         answer:
-          "The package price is INR 2,40,000 per person on all-inclusive basis.",
+          priceAnswer,
       },
       {
         question: "What is the route covered in this tour?",
@@ -258,14 +262,10 @@ const detailsBySlug: Record<
     facilities: ["Cab/Tempo Traveller", "Hotel Stay", "Breakfast", "Dinner"],
     pickup: "Haridwar",
     bestSeason: "May to October",
-    pricingOptions: [
-      { label: "Base Price", originalPrice: "Rs 14,500", price: "Rs 12,500" },
-    ],
     highlights: [
       "Kedarnath and Badrinath darshan with key prayag stops",
       "Mana Village, Vyas Gufa, and Bhim Pul sightseeing",
       "5 Nights / 6 Days Haridwar-to-Haridwar plan",
-      "Base price: Rs 12,500 per person",
     ],
     includes: [
       "Accommodation on double/triple/quad sharing",
@@ -321,7 +321,7 @@ const detailsBySlug: Record<
       {
         question: "What is the package price?",
         answer:
-          "Base price is Rs 12,500 per person.",
+          priceAnswer,
       },
       {
         question: "What are the payment terms?",
@@ -340,7 +340,6 @@ const detailsBySlug: Record<
       "Delhi to Delhi 6 Nights / 7 Days pilgrimage plan",
       "Har Ki Pauri Ganga Aarti and Kedarnath-Badrinath darshan",
       "Mana Village sightseeing with Rishikesh halt",
-      "Base price starts at Rs 14,500 per person",
     ],
     includes: [
       "Accommodation on double/triple/quad sharing",
@@ -402,7 +401,7 @@ const detailsBySlug: Record<
       {
         question: "What is the package price?",
         answer:
-          "Base price starts at Rs 14,500 per person.",
+          priceAnswer,
       },
       ...defaultFaqs.slice(1),
     ],
@@ -510,7 +509,6 @@ const detailsBySlug: Record<
       "Complete Chardham route from Delhi: Yamunotri, Gangotri, Kedarnath, Badrinath",
       "10 Nights / 11 Days with Haridwar, Barkot, Uttarkashi, Guptkashi, and Rudraprayag stays",
       "Includes Mussoorie, Kempty Falls, Mana Village, and Dhari Devi/Rishikesh circuit",
-      "Base price starts at Rs 20,500 per person",
     ],
     includes: [
       "Accommodation on double/triple/quad sharing basis",
@@ -538,7 +536,7 @@ const detailsBySlug: Record<
       { day: "Day 11", title: "Rudraprayag to Delhi", description: "Visit Dhari Devi and Rishikesh points (time permitting), then return to Delhi." },
     ],
     faqs: [
-      { question: "What is the starting package price?", answer: "Base price starts at Rs 20,500 per person." },
+      { question: "What is the starting package price?", answer: priceAnswer },
       ...defaultFaqs.slice(1),
     ],
   },
@@ -551,7 +549,6 @@ const detailsBySlug: Record<
       "Yamunotri and Gangotri darshan in one compact circuit",
       "4 Nights / 5 Days with stays in Barkot, Uttarkashi, and Harsil",
       "Includes scenic Himalayan drives and temple visits",
-      "Base price starts at Rs 12,500 per person",
     ],
     includes: [
       "Accommodation on double/triple/quad sharing basis",
@@ -573,7 +570,7 @@ const detailsBySlug: Record<
       { day: "Day 5", title: "Harsil to Haridwar", description: "Breakfast and return drive to Haridwar with drop." },
     ],
     faqs: [
-      { question: "What is the package price?", answer: "Base price starts at Rs 12,500 per person." },
+      { question: "What is the package price?", answer: priceAnswer },
       ...defaultFaqs.slice(1),
     ],
   },
@@ -586,7 +583,6 @@ const detailsBySlug: Record<
       "Delhi departure package for Yamunotri and Gangotri",
       "5 Nights / 6 Days with Haridwar, Barkot, Uttarkashi, and Harsil stay pattern",
       "Balanced temple darshan and scenic mountain route",
-      "Base price starts at Rs 14,500 per person",
     ],
     includes: [
       "Accommodation on double/triple/quad sharing basis",
@@ -609,7 +605,7 @@ const detailsBySlug: Record<
       { day: "Day 6", title: "Harsil to Delhi", description: "Return drive to Delhi and drop." },
     ],
     faqs: [
-      { question: "What is the package price?", answer: "Base price starts at Rs 14,500 per person." },
+      { question: "What is the package price?", answer: priceAnswer },
       ...defaultFaqs.slice(1),
     ],
   },
@@ -618,14 +614,10 @@ const detailsBySlug: Record<
     facilities: ["Cab/Tempo Traveller", "Hotel/Camp Stay", "Breakfast", "Dinner"],
     pickup: "Haridwar",
     bestSeason: "May to October",
-    pricingOptions: [
-      { label: "Base Price", originalPrice: "Rs 10,500", price: "Rs 8,500" },
-    ],
     highlights: [
       "Dedicated Kedarnath yatra ex-Haridwar",
       "3 Nights / 4 Days with Guptkashi/Sitapur and Kedarnath stays",
       "Covers Devprayag, Rudraprayag, Kedarnath and Bhairavnath temple",
-      "Base price: Rs 8,500 per person",
     ],
     includes: [
       "Accommodation on double/triple/quad sharing basis",
@@ -646,7 +638,7 @@ const detailsBySlug: Record<
       { day: "Day 4", title: "Guptkashi/Sitapur to Haridwar", description: "Return drive to Haridwar and drop." },
     ],
     faqs: [
-      { question: "What is the package price?", answer: "Base price is Rs 8,500 per person." },
+      { question: "What is the package price?", answer: priceAnswer },
       ...defaultFaqs.slice(1),
     ],
   },
@@ -655,14 +647,10 @@ const detailsBySlug: Record<
     facilities: ["Cab/Tempo Traveller", "Hotel/Camp Stay", "Breakfast", "Dinner"],
     pickup: "Delhi",
     bestSeason: "May to October",
-    pricingOptions: [
-      { label: "Base Price", originalPrice: "Rs 12,500", price: "Rs 10,500" },
-    ],
     highlights: [
       "Delhi to Delhi Kedarnath yatra with helicopter segment",
       "4 Nights / 5 Days with Rishikesh, Phata/Sirsi, Kedarnath, and Srinagar stay",
       "VIP/Priority Kedarnath darshan included in itinerary flow",
-      "Base price: Rs 10,500 per person",
     ],
     includes: [
       "Accommodation on double/triple/quad sharing basis",
@@ -684,7 +672,7 @@ const detailsBySlug: Record<
       { day: "Day 5", title: "Srinagar to Delhi", description: "Return drive via Rishikesh/Haridwar corridor and drop at Delhi." },
     ],
     faqs: [
-      { question: "What is the package price?", answer: "Base price is Rs 10,500 per person." },
+      { question: "What is the package price?", answer: priceAnswer },
       ...defaultFaqs.slice(1),
     ],
   },
@@ -693,14 +681,10 @@ const detailsBySlug: Record<
     facilities: ["Cab/Tempo/Urbania/Bus", "Hotel Stay", "Breakfast", "Dinner"],
     pickup: "Delhi",
     bestSeason: "May to October",
-    pricingOptions: [
-      { label: "Base Price", originalPrice: "Rs 12,500", price: "Rs 10,500" },
-    ],
     highlights: [
       "Badrinath-focused pilgrimage ex-Delhi",
       "4 Nights / 5 Days with Rudraprayag, Badrinath, and Rishikesh stays",
       "Includes Tapt Kund, Mana Village, and Vyas Gufa visit",
-      "Base price: Rs 10,500 per person",
     ],
     includes: [
       "Accommodation on double/triple/quad sharing basis",
@@ -722,7 +706,7 @@ const detailsBySlug: Record<
       { day: "Day 5", title: "Rishikesh to Delhi", description: "Return drive to Delhi and drop." },
     ],
     faqs: [
-      { question: "What is the package price?", answer: "Base price is Rs 10,500 per person." },
+      { question: "What is the package price?", answer: priceAnswer },
       ...defaultFaqs.slice(1),
     ],
   },
@@ -731,14 +715,10 @@ const detailsBySlug: Record<
     facilities: ["Cab/Tempo/Urbania/Bus", "Hotel Stay", "Breakfast", "Dinner"],
     pickup: "Haridwar",
     bestSeason: "May to October",
-    pricingOptions: [
-      { label: "Base Price", originalPrice: "Rs 10,500", price: "Rs 8,500" },
-    ],
     highlights: [
       "Badrinath Yatra package: Haridwar to Haridwar",
       "4 Nights / 5 Days covering Rudraprayag, Badrinath, and Rishikesh",
       "Early morning Badrinath Temple darshan with Mana Village and Vyas Gufa visit",
-      "Base price: Rs 8,500 per person",
     ],
     includes: [
       "Accommodation on double/triple/quad sharing basis",
@@ -789,7 +769,7 @@ const detailsBySlug: Record<
       {
         question: "What are the package categories and prices?",
         answer:
-          "Base price is Rs 8,500 per person.",
+          priceAnswer,
       },
       {
         question: "What is included in this Badrinath Yatra package?",
@@ -1189,6 +1169,26 @@ function buildDefaultDetails(
   pkg: (typeof allPackages)[number],
 ): Omit<PackageDetailsContent, "slug"> {
   const cleanTitle = stripPackageTitleSuffix(pkg.title);
+  // Brochure listings state nothing the brochure does not: empty lists hide their sections.
+  if ("brochureOnly" in pkg) {
+    return {
+      travelStyles: [],
+      facilities: [],
+      pickup: "On Request",
+      bestSeason: pkg.season,
+      highlights: [],
+      includes: [],
+      excludes: [],
+      itinerary: [],
+      faqs: [
+        {
+          question: `Can ${cleanTitle} be longer or customised?`,
+          answer: `Yes. ${pkg.duration} is the minimum; the plan is built around your dates, preferences and comfort needs.`,
+        },
+        ...defaultFaqs.slice(1).filter((faq) => !faq.question.startsWith("Can I customize")),
+      ],
+    };
+  }
   return {
     travelStyles: [
       pkg.category,
@@ -1257,6 +1257,9 @@ function buildDefaultDetails(
     ],
   };
 }
+
+/** Slugs with hand-written content; every other entry below is a generic placeholder. */
+export const authoredSlugs = new Set(Object.keys(detailsBySlug));
 
 for (const pkg of allPackages) {
   const slug = packageTitleToSlug(pkg.title);

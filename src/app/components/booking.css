@@ -1,0 +1,140 @@
+/* Card actions */
+.trip-slot { position: relative; display: flex; flex-direction: column; min-width: 0 }
+.trip-slot > .trip { flex: 1 }
+.trip-actions { position: absolute; top: 12px; right: 12px; z-index: 2; display: flex; gap: 8px; transition: opacity .2s, translate .2s }
+.trip[data-visible="false"]:not(:focus) ~ .trip-actions:not(:focus-within) { opacity: 0 }
+.trip-action { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 0 12px; border-radius: 99px; border: 1px solid #dfe3dd; background: #fffffff2; color: #063d3b; font-size: 14px; cursor: pointer }
+.trip-action:hover { border-color: #063d3b }
+.trip-action[aria-pressed="true"] { background: #063d3b; border-color: #063d3b; color: #fff }
+.trip-action[aria-disabled="true"] { opacity: .55; cursor: not-allowed }
+.trip-action:focus-visible { outline: 3px solid #f97345; outline-offset: 2px }
+.fare small { display: block; font-size: 12px; margin-top: 2px }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .trip-slot:hover .trip-actions { translate: 0 -3px } }
+
+/* Filters */
+.finder-bar { margin-bottom: 36px; color: #192d2b }
+.region-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 18px }
+.region-tabs button { min-height: 44px; padding: 0 22px; border-radius: 99px; border: 1px solid #d8ddd6; background: #fff; font-weight: 600; font-size: 14px; cursor: pointer }
+.region-tabs button[aria-pressed="true"] { background: #063d3b; border-color: #063d3b; color: #fff }
+.finder-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; align-items: end; background: #fff; border: 1px solid #e4e5df; border-radius: 18px; padding: 16px }
+.finder-bar label { display: block; font-size: 12px; font-weight: 600; color: #566966 }
+.finder-bar select, .filter-drawer select, .finder-search input { width: 100%; min-height: 46px; margin-top: 5px; padding: 0 12px; border: 1px solid #cfd8d2; border-radius: 10px; background: #fff; color: #192d2b; font-size: 16px; font-weight: 400 }
+.finder-search { position: relative }
+.finder-search svg { position: absolute; left: 13px; bottom: 14px; color: #566966 }
+.finder-search input { padding-left: 40px }
+.finder-fields { display: contents }
+.drawer-toggle { display: none }
+.finder-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; min-height: 40px }
+.finder-status p { margin-right: 6px }
+.chip { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 99px; border: 1px solid #c6d5ce; background: #eef4f1; font-size: 14px; cursor: pointer }
+.clear-all, .text-button { min-height: 40px; color: #a53c18; font-weight: 600; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer }
+.drawer-shade { position: fixed; inset: 0; z-index: 60; background: #031d2299 }
+.filter-drawer { position: fixed; z-index: 61; inset: auto 0 0; max-height: 90dvh; display: flex; flex-direction: column; background: #faf9f6; border-radius: 22px 22px 0 0; color: #192d2b; font-family: "Segoe UI", sans-serif }
+.filter-drawer header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #e4e5df }
+.filter-drawer h2 { font: 400 24px Georgia, serif }
+.filter-drawer header button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #d8ddd6 }
+.drawer-fields { display: grid; gap: 14px; padding: 20px; overflow-y: auto }
+.drawer-fields label { font-size: 13px; font-weight: 600 }
+.filter-drawer footer { display: flex; gap: 12px; padding: 14px 20px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid #e4e5df }
+.filter-drawer footer button { min-height: 48px; padding: 0 20px; border-radius: 99px; border: 1px solid #063d3b; font-weight: 600 }
+.filter-drawer footer .drawer-show { flex: 1; background: #ff895b; border-color: #ff895b; color: #192d2b }
+@media (max-width: 1100px) { .finder-row { grid-template-columns: repeat(3, minmax(0, 1fr)) } }
+@media (max-width: 767px) {
+  .finder-row { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .finder-search { grid-column: 1 / -1 }
+  .finder-fields { display: none }
+  .drawer-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; border: 1px solid #063d3b; border-radius: 10px; font-weight: 600; color: #063d3b }
+}
+
+/* Comparison tray */
+.compare-tray { position: fixed; z-index: 35; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); translate: -50% 0; display: flex; align-items: center; gap: 14px; width: max-content; max-width: calc(100vw - 420px); padding: 10px 12px 10px 20px; border-radius: 99px; background: #063d3b; color: #fff; box-shadow: 0 10px 30px #031d2233; font-family: "Segoe UI", sans-serif; font-size: 14px }
+.compare-tray p { white-space: nowrap }
+.compare-tray ul { display: flex; gap: 8px; min-width: 0 }
+.compare-tray li { display: flex; align-items: center; gap: 4px; min-width: 0; padding-left: 12px; border: 1px solid #ffffff40; border-radius: 99px }
+.compare-tray li span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; max-width: 150px }
+.compare-tray li button { display: grid; place-items: center; width: 34px; height: 34px; flex: none; cursor: pointer }
+.compare-go { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 99px; background: #ff895b; color: #192d2b; font-weight: 700 }
+.compare-clear { min-height: 44px; padding: 0 8px; text-decoration: underline; cursor: pointer }
+.compare-tray :is(a, button):focus-visible { outline: 2px solid #ffd0bd; outline-offset: 2px }
+@media (max-width: 1200px) { .compare-tray ul { display: none } .compare-tray { max-width: calc(100vw - 24px) } }
+@media (min-width: 768px) and (max-width: 1200px) { .compare-tray { left: 16px; translate: none } }
+@media (max-width: 767px) {
+  .compare-tray { left: 0; right: 0; bottom: 0; translate: none; width: auto; max-width: none; justify-content: space-between; border-radius: 16px 16px 0 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)) }
+  /* One bottom bar at a time. */
+  body:has(.compare-tray) .contact-dock { display: none }
+}
+body[data-scroll-locked] .compare-tray { display: none }
+body:has(main :is(input:not([type="checkbox"], [type="radio"]), textarea):focus) .compare-tray { display: none }
+body:has(.compare-tray) .site-footer { padding-bottom: 92px }
+
+/* Saved and comparison pages */
+.explorer .plain-page { padding-block: 48px 80px; min-height: 60vh }
+.plain-page h1 { font-size: clamp(36px, 6vw, 56px); margin-bottom: 14px }
+.plain-intro { color: #566966; margin-bottom: 28px }
+.plain-intro a { text-decoration: underline; font-weight: 600 }
+.empty-state { display: grid; justify-items: center; text-align: center; gap: 12px; padding: 56px 20px; margin-top: 24px; background: #fff; border: 1px solid #e4e5df; border-radius: 18px }
+.empty-state h2 { font-size: 28px }
+.empty-state a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 99px; background: #ff895b; color: #192d2b; font-weight: 700 }
+.compare-scroll { overflow-x: auto; border: 1px solid #e4e5df; border-radius: 16px; background: #fff }
+.compare-scroll:focus-visible { outline: 3px solid #f97345; outline-offset: 2px }
+.compare-scroll table { width: 100%; min-width: calc(120px + var(--columns) * 220px); table-layout: fixed; border-collapse: collapse; font-size: 14px }
+.compare-scroll th, .compare-scroll td { padding: 14px; border-top: 1px solid #ecede8; text-align: left; vertical-align: top; overflow-wrap: anywhere }
+.compare-scroll thead th { border-top: 0 }
+.compare-scroll th:first-child { position: sticky; left: 0; z-index: 1; width: 120px; background: #f3f1ea; font-size: 12px; text-transform: uppercase; letter-spacing: .06em }
+.compare-scroll thead img { width: 100%; height: 120px; object-fit: cover; border-radius: 10px; margin-bottom: 10px }
+.compare-scroll thead a { display: block; font: 400 19px/1.25 Georgia, serif; color: #063d3b }
+.compare-scroll td ul { list-style: disc; padding-left: 16px; display: grid; gap: 4px }
+.compare-scroll td small { display: block; margin-top: 3px; color: #566966 }
+.compare-enquire { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 99px; background: #ff895b; color: #192d2b; font-weight: 700 }
+@media (max-width: 767px) { .compare-scroll table { min-width: calc(92px + var(--columns) * 190px) } .compare-scroll th:first-child { width: 92px; padding: 10px; font-size: 10px } }
+
+/* Price calculator */
+.price-caption { color: #566966; font-size: 14px }
+.price-was { color: #6b7775; font-size: 17px }
+.price-each { font-size: 38px; line-height: 1.2; color: #063d3b; font-variant-numeric: tabular-nums }
+.stepper { display: flex; align-items: center; gap: 6px; margin-top: 18px; padding: 10px 12px; border-radius: 14px; background: #f3f1ea }
+.stepper label { display: flex; align-items: center; gap: 8px; margin-right: auto; font-weight: 600; font-size: 14px }
+.stepper button { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid #c3ccc6; background: #fff; color: #063d3b; cursor: pointer }
+.stepper button:disabled { opacity: .4; cursor: not-allowed }
+.stepper input { width: 48px; min-height: 44px; border: 1px solid #c3ccc6; border-radius: 10px; background: #fff; text-align: center; font-size: 17px; font-weight: 700 }
+.price-total { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 10px; margin-top: 14px; font-size: 15px }
+.price-total strong { font-size: 22px; color: #063d3b; font-variant-numeric: tabular-nums }
+.price-total small { width: 100%; text-align: right; color: #566966 }
+.price-note { margin-top: 8px; font-size: 13px; color: #566966 }
+/* The itinerary's .detail details styles must not apply here. */
+.detail .price-tiers { margin-top: 12px; padding: 0; border: 0; font-size: 14px }
+.detail details.price-tiers summary { min-height: 44px; padding-top: 11px; font: 600 14px "Segoe UI", sans-serif; letter-spacing: 0; color: #063d3b; cursor: pointer }
+.price-tiers table { width: 100%; border-collapse: collapse }
+.price-tiers th, .price-tiers td { padding: 7px 8px; text-align: left; border-bottom: 1px solid #ecede8 }
+.price-tiers td:last-child, .price-tiers th:last-child { text-align: right; font-variant-numeric: tabular-nums }
+.price-tiers tr[aria-current] td { background: #eef4f1; font-weight: 700 }
+
+/* Trip page actions */
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px }
+.hero-actions .compare-link { display: inline-flex; align-items: center; min-height: 44px; color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 4px }
+.outline-note { margin-bottom: 20px; padding: 12px 16px; border-radius: 12px; background: #fff5ea; border: 1px solid #f1d9bd; color: #4d3416; font-size: 14px }
+.detail-button { display: inline-flex; width: 100%; min-height: 48px; align-items: center; justify-content: center; gap: 8px; padding: 0 16px; border-radius: 10px; font-weight: 600; cursor: pointer }
+.detail-button.primary { background: #ff895b; color: #192d2b }
+.detail-button.primary:hover { background: #ffa17d }
+.detail-button.whatsapp { background: #17854a; color: #fff }
+.detail-button.whatsapp:hover { background: #116a3b }
+.detail-button.secondary { border: 1px solid #063d3b; color: #063d3b }
+.detail-button.secondary:hover { background: #eef4f1 }
+.detail-button:disabled { opacity: .7; cursor: wait }
+.booking-bar { display: none }
+@media (min-width: 1024px) {
+  .price-aside { max-height: calc(100dvh - 7rem); overflow-y: auto }
+  /* The sidebar already offers enquiry and WhatsApp; the floating buttons would cover its prices. */
+  body:has(.price-aside) .contact-dock { display: none }
+}
+@media (max-width: 767px) {
+  .booking-bar { position: fixed; z-index: 36; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 10px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: #faf9f6; border-top: 1px solid #dfe3dd; box-shadow: 0 -8px 24px #031d221a; font-family: "Segoe UI", sans-serif }
+  .booking-bar a.booking-price { flex: 1; min-width: 0; display: block; color: #063d3b }
+  .booking-price strong { display: block; font-size: 19px; font-variant-numeric: tabular-nums }
+  .booking-price span { display: block; font-size: 12px; color: #566966; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+  .booking-bar > button { min-height: 48px; padding: 0 20px; border-radius: 99px; background: #ff895b; color: #192d2b; font-weight: 700; white-space: nowrap }
+  .booking-bar > a:not(.booking-price) { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: 50%; background: #17854a; color: #fff }
+  body:has(.booking-bar) .contact-dock, body:has(.booking-bar) .compare-tray { display: none }
+  body:has(.booking-bar) .site-footer { padding-bottom: 92px }
+  body[data-scroll-locked] .booking-bar, body:has(main :is(input:not([type="checkbox"], [type="radio"]), textarea):focus) .booking-bar { display: none }
+}

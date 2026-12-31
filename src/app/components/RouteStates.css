@@ -1,0 +1,17 @@
+.page-loader { min-height: 90vh; background: #faf9f6 }
+.loader-hero { height: 315px; background: #dfe8e4 }
+.loader-cards { width: min(89%, 1216px); margin: 40px auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px }
+.loader-cards > div { border: 1px solid #e4e5df; border-radius: 18px; overflow: hidden; background: #fff; padding-bottom: 20px }
+.loader-cards i { display: block; aspect-ratio: 1.58; background: #e8ede9 }
+.loader-cards b { display: block; height: 14px; margin: 16px 20px 0; border-radius: 7px; background: #e8ede9; width: 70% }
+.loader-cards b + b { width: 45% }
+@media (max-width: 767px) { .loader-cards { grid-template-columns: 1fr } }
+@keyframes loader-breathe { 50% { opacity: .55 } }
+@media (prefers-reduced-motion: no-preference) {
+  .loader-hero, .loader-cards i, .loader-cards b { animation: loader-breathe 1.4s ease-in-out infinite }
+}
+.route-error { width: min(89%, 560px); margin: auto; padding: 90px 0; text-align: center; color: #063d3b }
+.route-error h1 { font: 400 clamp(30px, 5vw, 44px)/1.15 Georgia, serif }
+.route-error p { margin: 14px 0 26px; color: #566966 }
+.route-error button { min-height: 46px; padding: 0 28px; border-radius: 99px; background: #063d3b; color: #fff; font-weight: 600; cursor: pointer }
+.route-error a { display: block; margin-top: 18px; text-decoration: underline }

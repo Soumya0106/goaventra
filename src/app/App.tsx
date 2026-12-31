@@ -8,8 +8,11 @@ import {
 } from "react-router-dom";
 import { Navbar } from "./components/Navbar";
 import { Footer } from "./components/Footer";
-import { FloatingWhatsApp } from "./components/FloatingWhatsApp";
-import { FloatingInquiry } from "./components/FloatingInquiry";
+import { ContactDock } from "./components/ContactDock";
+import { CompareTray } from "./components/CompareTray";
+import { RouteSeo } from "./components/RouteSeo";
+import { AnalyticsConsent } from "./components/AnalyticsConsent";
+import { PageLoader, RouteErrorBoundary } from "./components/RouteStates";
 import { HomePage } from "./pages/HomePage";
 
 const PackagesPage = lazy(() =>
@@ -57,6 +60,16 @@ const TermsPage = lazy(() =>
     default: module.TermsPage,
   })),
 );
+const SavedPage = lazy(() =>
+  import("./pages/SavedPage").then((module) => ({
+    default: module.SavedPage,
+  })),
+);
+const ComparePage = lazy(() =>
+  import("./pages/ComparePage").then((module) => ({
+    default: module.ComparePage,
+  })),
+);
 const NotFoundPage = lazy(() =>
   import("./pages/NotFoundPage").then((module) => ({
     default: module.NotFoundPage,
@@ -64,11 +77,12 @@ const NotFoundPage = lazy(() =>
 );
 
 function ScrollToTop() {
-  const { pathname, search } = useLocation();
+  const { pathname } = useLocation();
 
+  // Only on a new page: filtering on /packages changes the query string and must not jump.
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [pathname, search]);
+  }, [pathname]);
 
   return null;
 }
@@ -77,26 +91,26 @@ export default function App() {
   return (
     <Router>
       <ScrollToTop />
+      <RouteSeo />
+      <AnalyticsConsent />
       <div className="min-h-screen flex flex-col w-full">
+        <a className="skip-link" href="#main-content">Skip to content</a>
         <Navbar />
         {/* Spacer for fixed navbar */}
         <div className="h-16 md:h-20" />
-        <main className="flex-1 w-full min-w-0 pb-20 md:pb-0">
-          <Suspense
-            fallback={
-              <div className="min-h-[40vh] flex items-center justify-center">
-                <div className="flex flex-col items-center gap-3">
-                  <div className="w-10 h-10 border-4 border-[#014D4E]/20 border-t-[#014D4E] rounded-full animate-spin" />
-                  <span className="text-sm text-[#014D4E]/70">Loading...</span>
-                </div>
-              </div>
-            }
-          >
+        <main id="main-content" tabIndex={-1} className="flex-1 w-full min-w-0 outline-none">
+          <RouteErrorBoundary>
+          <Suspense fallback={<PageLoader />}>
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route
                 path="/packages"
                 element={<PackagesPage />}
+              />
+              {/* The helicopter trip's address used to name the 2026 season. */}
+              <Route
+                path="/packages/chardham-yatra-by-helicopter-may-june-2026"
+                element={<Navigate to="/packages/chardham-yatra-by-helicopter" replace />}
               />
               <Route
                 path="/packages/:slug"
@@ -106,6 +120,8 @@ export default function App() {
                 path="/chardham-yatra"
                 element={<CharDhamPage />}
               />
+              <Route path="/saved" element={<SavedPage />} />
+              <Route path="/compare" element={<ComparePage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/gallery" element={<GalleryPage />} />
               <Route path="/contact" element={<ContactPage />} />
@@ -129,10 +145,11 @@ export default function App() {
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </Suspense>
+          </RouteErrorBoundary>
         </main>
         <Footer />
-        <FloatingWhatsApp />
-        <FloatingInquiry />
+        <CompareTray />
+        <ContactDock />
       </div>
     </Router>
   );

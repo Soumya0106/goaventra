@@ -1,24 +1,18 @@
-import { useEffect, useMemo, useState } from 'react';
+import { ExplorerPage } from "../components/ExplorerPage";
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import {
-  MapPin,
   Clock,
   ArrowRight,
 } from 'lucide-react';
 import { ImageWithFallback } from '../components/media/ImageWithFallback';
-import chardhamImage from '../photos/chardham.png';
-import kedarnathImage from '../photos/kedarnath.png';
-import kedarBadriImage from '../photos/kedarnathandbadrinath.png';
-import badrinathImage from '../photos/badrinath.png';
+import { chardham as chardhamImage, kedarnath as kedarnathImage, kedarnathBadrinath as kedarBadriImage, badrinath as badrinathImage } from "../lib/images";
 import { domesticPackages } from '../data/packages';
+import { formatINR, perPerson, priceVaries, startingPrice } from '../lib/catalog';
+import { HandoffNotice } from '../components/HandoffNotice';
+import { NAME_PATTERN, PHONE_HINT, PHONE_PATTERN, inquiryMessage, todayISO, useHandoff } from '../lib/inquiry';
 import { packageTitleToSlug } from '../data/packageRouting';
-
-// Chardham Departure Dates
-const charDhamDates = [
-  { month: 'May 2026', dates: ['1st', '6th', '11th', '16th', '21st', '26th', '31st'] },
-  { month: 'June 2026', dates: ['5th', '10th', '15th', '20th', '25th', '30th'] },
-];
 
 type CharDhamPackage = {
   title: string;
@@ -44,6 +38,20 @@ const getPackageTitle = (link: string, fallbackTitle: string) =>
 const getPackagePrice = (link: string, fallbackPrice: string) =>
   packageByLink.get(link)?.price ?? fallbackPrice;
 
+/** Lowest listed per-person price for the route, matching the cards elsewhere. */
+const fromPrice = (link: string, fallback: string) => {
+  const trip = packageByLink.get(link);
+  const amount = trip ? startingPrice(trip) : null;
+  return amount === null ? fallback.replace(/^Rs\s*/, "₹") : formatINR(amount);
+};
+
+/** The single-traveller price, shown beside the lowest tier so neither is mistaken for the other. */
+const soloPrice = (link: string) => {
+  const trip = packageByLink.get(link);
+  const solo = trip && priceVaries(trip) ? perPerson(trip, 1) : null;
+  return solo === null ? null : formatINR(solo);
+};
+
 const getPackageDuration = (link: string, fallbackDuration: string) =>
   packageByLink.get(link)?.duration ?? fallbackDuration;
 
@@ -55,22 +63,22 @@ const getPackageImage = (link: string, fallbackImage: string) =>
 
 const charDhamPackages: CharDhamPackage[] = [
   {
-    title: 'Chardham Yatra by Helicopter (May-June 2026)',
+    title: 'Chardham Yatra by Helicopter',
     pickup: 'Ex-Dehradun',
     pickupCity: 'Dehradun',
-    price: getPackagePrice('/packages/chardham-yatra-by-helicopter-may-june-2026', 'Rs 2,40,000'),
-    duration: getPackageDuration('/packages/chardham-yatra-by-helicopter-may-june-2026', '4 Nights / 5 Days'),
-    route: getPackageRoute('/packages/chardham-yatra-by-helicopter-may-june-2026', 'Yamunotri - Gangotri - Kedarnath - Badrinath'),
+    price: getPackagePrice('/packages/chardham-yatra-by-helicopter', 'On Request'),
+    duration: getPackageDuration('/packages/chardham-yatra-by-helicopter', '4 Nights / 5 Days'),
+    route: getPackageRoute('/packages/chardham-yatra-by-helicopter', 'Yamunotri - Gangotri - Kedarnath - Badrinath'),
     category: 'All Inclusive',
     transport: 'Helicopter',
-    image: getPackageImage('/packages/chardham-yatra-by-helicopter-may-june-2026', chardhamImage),
-    link: '/packages/chardham-yatra-by-helicopter-may-june-2026',
+    image: getPackageImage('/packages/chardham-yatra-by-helicopter', chardhamImage),
+    link: '/packages/chardham-yatra-by-helicopter',
   },
   {
     title: getPackageTitle('/packages/kedarnath-and-badrinath-package-haridwar-to-haridwar', 'Kedarnath & Badrinath Package'),
     pickup: 'Haridwar to Haridwar',
     pickupCity: 'Haridwar',
-    price: getPackagePrice('/packages/kedarnath-and-badrinath-package-haridwar-to-haridwar', 'Rs 12,500'),
+    price: getPackagePrice('/packages/kedarnath-and-badrinath-package-haridwar-to-haridwar', 'On Request'),
     duration: getPackageDuration('/packages/kedarnath-and-badrinath-package-haridwar-to-haridwar', '5 Nights / 6 Days'),
     route: getPackageRoute('/packages/kedarnath-and-badrinath-package-haridwar-to-haridwar', 'Sonprayag - Kedarnath - Badrinath - Rishikesh'),
     category: 'Breakfast & Dinner | Cab / Tempo Traveller | Mana Village',
@@ -82,7 +90,7 @@ const charDhamPackages: CharDhamPackage[] = [
     title: getPackageTitle('/packages/kedarnath-and-badrinath-package-delhi-to-delhi', 'Kedarnath & Badrinath Package'),
     pickup: 'Delhi to Delhi',
     pickupCity: 'Delhi',
-    price: getPackagePrice('/packages/kedarnath-and-badrinath-package-delhi-to-delhi', 'Rs 14,500'),
+    price: getPackagePrice('/packages/kedarnath-and-badrinath-package-delhi-to-delhi', 'On Request'),
     duration: getPackageDuration('/packages/kedarnath-and-badrinath-package-delhi-to-delhi', '6 Nights / 7 Days'),
     route: getPackageRoute('/packages/kedarnath-and-badrinath-package-delhi-to-delhi', 'Delhi - Haridwar - Sonprayag - Kedarnath - Badrinath - Rishikesh - Delhi'),
     category: 'Delhi Pickup | Meals Included | Ganga Aarti Visit',
@@ -106,7 +114,7 @@ const charDhamPackages: CharDhamPackage[] = [
     title: getPackageTitle('/packages/chardham-package-delhi-to-delhi', 'Chardham Package'),
     pickup: 'Delhi to Delhi',
     pickupCity: 'Delhi',
-    price: getPackagePrice('/packages/chardham-package-delhi-to-delhi', 'Rs 20,500'),
+    price: getPackagePrice('/packages/chardham-package-delhi-to-delhi', 'On Request'),
     duration: getPackageDuration('/packages/chardham-package-delhi-to-delhi', '10 Nights / 11 Days'),
     route: getPackageRoute('/packages/chardham-package-delhi-to-delhi', 'Delhi - Haridwar - Barkot - Uttarkashi - Kedarnath - Badrinath - Delhi'),
     category: 'Delhi Pickup | Full Route Support | Kempty Falls Halt',
@@ -118,7 +126,7 @@ const charDhamPackages: CharDhamPackage[] = [
     title: getPackageTitle('/packages/gangotri-and-yamunotri-yatra-haridwar-to-haridwar', 'Gangotri & Yamunotri Yatra'),
     pickup: 'Haridwar to Haridwar',
     pickupCity: 'Haridwar',
-    price: getPackagePrice('/packages/gangotri-and-yamunotri-yatra-haridwar-to-haridwar', 'Rs 12,500'),
+    price: getPackagePrice('/packages/gangotri-and-yamunotri-yatra-haridwar-to-haridwar', 'On Request'),
     duration: getPackageDuration('/packages/gangotri-and-yamunotri-yatra-haridwar-to-haridwar', '4 Nights / 5 Days'),
     route: getPackageRoute('/packages/gangotri-and-yamunotri-yatra-haridwar-to-haridwar', 'Haridwar - Barkot - Uttarkashi - Harsil - Haridwar'),
     category: '2 Dham Circuit | Stay at Barkot & Harsil | Meals',
@@ -130,7 +138,7 @@ const charDhamPackages: CharDhamPackage[] = [
     title: getPackageTitle('/packages/gangotri-and-yamunotri-yatra-delhi-to-delhi', 'Gangotri & Yamunotri Yatra'),
     pickup: 'Delhi to Delhi',
     pickupCity: 'Delhi',
-    price: getPackagePrice('/packages/gangotri-and-yamunotri-yatra-delhi-to-delhi', 'Rs 14,500'),
+    price: getPackagePrice('/packages/gangotri-and-yamunotri-yatra-delhi-to-delhi', 'On Request'),
     duration: getPackageDuration('/packages/gangotri-and-yamunotri-yatra-delhi-to-delhi', '5 Nights / 6 Days'),
     route: getPackageRoute('/packages/gangotri-and-yamunotri-yatra-delhi-to-delhi', 'Delhi - Haridwar - Barkot - Uttarkashi - Harsil - Delhi'),
     category: 'Delhi Departure | Scenic Mountain Route | Stay included',
@@ -142,7 +150,7 @@ const charDhamPackages: CharDhamPackage[] = [
     title: getPackageTitle('/packages/kedarnath-yatra-haridwar-to-haridwar', 'Kedarnath Yatra'),
     pickup: 'Haridwar to Haridwar',
     pickupCity: 'Haridwar',
-    price: getPackagePrice('/packages/kedarnath-yatra-haridwar-to-haridwar', 'Rs 8,500'),
+    price: getPackagePrice('/packages/kedarnath-yatra-haridwar-to-haridwar', 'On Request'),
     duration: getPackageDuration('/packages/kedarnath-yatra-haridwar-to-haridwar', '3 Nights / 4 Days'),
     route: getPackageRoute('/packages/kedarnath-yatra-haridwar-to-haridwar', 'Haridwar - Guptkashi - Kedarnath - Haridwar'),
     category: 'Dedicated Kedarnath Trek | Guptkashi Stay | Meals',
@@ -154,7 +162,7 @@ const charDhamPackages: CharDhamPackage[] = [
     title: getPackageTitle('/packages/kedarnath-yatra-delhi-to-delhi', 'Kedarnath Yatra'),
     pickup: 'Delhi to Delhi',
     pickupCity: 'Delhi',
-    price: getPackagePrice('/packages/kedarnath-yatra-delhi-to-delhi', 'Rs 10,500'),
+    price: getPackagePrice('/packages/kedarnath-yatra-delhi-to-delhi', 'On Request'),
     duration: getPackageDuration('/packages/kedarnath-yatra-delhi-to-delhi', '4 Nights / 5 Days'),
     route: getPackageRoute('/packages/kedarnath-yatra-delhi-to-delhi', 'Delhi - Rishikesh - Phata/Sirsi - Kedarnath - Srinagar - Delhi'),
     category: 'Delhi Pickup | VIP Heli Assist Option | Phata Stay',
@@ -166,7 +174,7 @@ const charDhamPackages: CharDhamPackage[] = [
     title: getPackageTitle('/packages/badrinath-yatra-delhi-to-delhi', 'Badrinath Yatra'),
     pickup: 'Delhi to Delhi',
     pickupCity: 'Delhi',
-    price: getPackagePrice('/packages/badrinath-yatra-delhi-to-delhi', 'Rs 10,500'),
+    price: getPackagePrice('/packages/badrinath-yatra-delhi-to-delhi', 'On Request'),
     duration: getPackageDuration('/packages/badrinath-yatra-delhi-to-delhi', '4 Nights / 5 Days'),
     route: getPackageRoute('/packages/badrinath-yatra-delhi-to-delhi', 'Delhi - Rudraprayag - Badrinath - Rishikesh - Delhi'),
     category: 'Delhi Pickup | Badrinath Focus | Tapt Kund Visit',
@@ -178,7 +186,7 @@ const charDhamPackages: CharDhamPackage[] = [
     title: getPackageTitle('/packages/badrinath-yatra-haridwar-to-haridwar', 'Badrinath Yatra'),
     pickup: 'Haridwar to Haridwar',
     pickupCity: 'Haridwar',
-    price: getPackagePrice('/packages/badrinath-yatra-haridwar-to-haridwar', 'Rs 8,500'),
+    price: getPackagePrice('/packages/badrinath-yatra-haridwar-to-haridwar', 'On Request'),
     duration: getPackageDuration('/packages/badrinath-yatra-haridwar-to-haridwar', '4 Nights / 5 Days'),
     route: getPackageRoute('/packages/badrinath-yatra-haridwar-to-haridwar', 'Haridwar - Rudraprayag - Badrinath - Rishikesh - Haridwar'),
     category: 'Early Darshan | Vyas Gufa Visit | Rishikesh Drop',
@@ -213,16 +221,13 @@ export function CharDhamPage() {
     phone: '',
     adults: '2',
     departure: '',
-    customDepartureDate: '',
     pickupPoint: 'Dehradun',
     packageType: 'Chardham-Helicopter' as PackageType,
     message: '',
   });
   const [pickupFilter, setPickupFilter] = useState<PickupFilter>('All');
 
-  useEffect(() => {
-    document.title = "Chardham Yatra 2026 - Advance Booking | GoAventra";
-  }, []);
+  const { sentUrl, send, reset } = useHandoff();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -234,15 +239,19 @@ export function CharDhamPage() {
       kedarnath: 'Kedarnath Yatra',
       badrinath: 'Badrinath Yatra',
     };
-    const formattedDeparture = formData.departure === 'Custom' 
-      ? `*Custom Date:* ${formData.customDepartureDate}` 
-      : formData.departure;
-
-    const whatsappMessage = `Hi GoAventra! I'm interested in *${packageNames[formData.packageType as keyof typeof packageNames]}*.\\n\\n*Full Name:* ${formData.name}\\n*Email:* ${formData.email || 'Not provided'}\\n*Phone:* ${formData.phone}\\n*Number of People:* ${formData.adults}\\n*Preferred Departure Date:* ${formattedDeparture}\\n*Pickup Point:* ${formData.pickupPoint}\\n*Special Requests:* ${formData.message || "None"}`;
-    window.open(`https://wa.me/917819812625?text=${encodeURIComponent(whatsappMessage)}`, '_blank');
+    send(inquiryMessage(`Hi GoAventra! I'm interested in ${packageNames[formData.packageType]}`, [
+      ['Full Name', formData.name],
+      ['Email', formData.email],
+      ['Phone', formData.phone],
+      ['Number of People', formData.adults],
+      ['Preferred Departure Date', formData.departure],
+      ['Pickup Point', formData.pickupPoint],
+      ['Special Requests', formData.message],
+    ]));
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    reset();
     if (e.target.name === 'packageType') {
       const selected = e.target.value as PackageType;
       const pickups = availablePickups[selected];
@@ -257,7 +266,6 @@ export function CharDhamPage() {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const getCurrentDates = () => charDhamDates;
   const pickupFilters: PickupFilter[] = ['All', 'Dehradun', 'Haridwar', 'Delhi'];
   const visiblePackages = useMemo(
     () =>
@@ -268,70 +276,34 @@ export function CharDhamPage() {
   );
 
   return (
-    <div className="bg-white">
-      {/* Hero Section */}
-      <section className="relative h-[420px] md:h-[480px] overflow-hidden">
-        <div className="absolute inset-0">
-          <ImageWithFallback
-            src={chardhamImage}
-            alt="Chardham"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#014D4E]/90 to-[#014D4E]/50" />
-        </div>
-
-        <div className="relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-white"
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="inline-block bg-[#FF6B35]/90 backdrop-blur-sm px-5 py-2 rounded-full mb-5 text-sm font-medium"
-            >
-              🕉️ Advance Booking 2026
-            </motion.div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl mb-4 font-extrabold" style={{ textShadow: '0 2px 20px rgba(0,0,0,0.4)' }}>Chardham Yatra</h1>
-            <p className="text-xl md:text-2xl mb-3 text-gray-100 font-medium" style={{ textShadow: '0 1px 8px rgba(0,0,0,0.3)' }}>
-              Journey of a Lifetime
-            </p>
-            <p className="text-base md:text-lg text-gray-200/90">
-              Advance Booking Open Now!
-            </p>
-          </motion.div>
-        </div>
-      </section>
+    <ExplorerPage variant="chardham" photo="temple" label="Uttarakhand · Pilgrimage"
+      title="Char Dham" accent="Yatra" intro="Compare routes, departure cities and prices for the four Himalayan shrines.">
 
       {/* Packages & Pricing Section */}
-      <section className="py-16 md:py-20 bg-[#faf8f4]">
+      <section className="py-16 md:py-20 bg-sand">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-12"
+            transition={{ duration: 0.42 }}
+            className="mb-7"
           >
-            <p className="text-[#FF6B35] font-medium tracking-wider uppercase text-sm mb-2">Our Offerings</p>
-            <h2 className="text-2xl md:text-3xl font-bold text-[#014D4E] mb-4">Packages & Pricing</h2>
-            <p className="text-lg text-gray-600">Available Chardham-related packages</p>
-            <div className="w-16 h-1 bg-[#FF6B35] mx-auto mt-4 rounded-full" />
+            <p className="kicker">Choose a departure city</p>
+            <h2>Packages &amp; pricing</h2>
           </motion.div>
 
-          <div className="flex flex-wrap items-center justify-center gap-3 mb-10">
+          <div className="flex flex-wrap items-center gap-2 mb-8">
             {pickupFilters.map((filter) => (
               <button
                 key={filter}
+                aria-pressed={pickupFilter === filter}
                 type="button"
                 onClick={() => setPickupFilter(filter)}
                 className={`rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-200 ${
                   pickupFilter === filter
-                    ? 'bg-[#014D4E] text-white shadow-md shadow-[#014D4E]/20'
-                    : 'bg-white text-[#014D4E] border border-gray-200 hover:border-[#014D4E]/30 hover:shadow-sm hover:-translate-y-0.5'
+                    ? 'bg-forest text-white shadow-md shadow-forest/20'
+                    : 'bg-white text-forest border border-gray-200 hover:border-forest/30 hover:shadow-sm hover:-translate-y-0.5'
                 }`}
               >
                 {filter === 'All' ? 'All Pickups' : `From ${filter}`}
@@ -339,7 +311,7 @@ export function CharDhamPage() {
             ))}
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
             {visiblePackages.map((pkg, index) => {
               const tiers = pkg.category
                 .split('|')
@@ -349,75 +321,47 @@ export function CharDhamPage() {
               return (
               <motion.div
                 key={`${pkg.title}-${pkg.pickup}-${index}`}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
+                transition={{ duration: 0.42, delay: (index % 3) * 0.055 }}
                 className="h-full"
               >
                 <Link
                   to={pkg.link}
-                  className="group block h-full overflow-hidden rounded-2xl bg-white border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+                  className="trip h-full"
                 >
-                  <div className="relative h-52 md:h-60 overflow-hidden">
-                    <ImageWithFallback
-                      src={pkg.image}
-                      alt={pkg.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
-                    <div className="absolute top-3 left-3 bg-[#014D4E] text-white text-xs font-medium px-3 py-1.5 rounded-full shadow-md">
-                      {pkg.transport}
-                    </div>
-                    <div className="absolute top-3 right-3 bg-white/95 backdrop-blur-sm text-[#014D4E] text-xs font-medium px-3 py-1.5 rounded-full shadow-sm">
-                      {pkg.pickup}
-                    </div>
+                  <div className="cover">
+                    <ImageWithFallback src={pkg.image} alt="" />
+                    <span><Clock size={14}/> {pkg.duration}</span>
                   </div>
-                  <div className="p-5 md:p-6 flex flex-col flex-grow">
-                    <h3 className="text-lg md:text-xl font-bold text-[#014D4E] leading-snug line-clamp-2 mb-3">
-                      {pkg.title}
-                    </h3>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-gray-600 mb-3">
-                      <p className="inline-flex items-center gap-2">
-                        <MapPin className="w-4 h-4 text-[#FF6B35]" />
-                        <span className="line-clamp-1">{pkg.pickup}</span>
-                      </p>
-                      <p className="inline-flex items-center gap-2">
-                        <Clock className="w-4 h-4 text-[#FF6B35]" />
-                        <span>{pkg.duration}</span>
-                      </p>
-                    </div>
-
-                    <p className="text-sm text-gray-500 line-clamp-2 mb-3">
-                      <span className="font-medium text-gray-700">Route:</span> {pkg.route}
-                    </p>
-
+                  <div className="copy">
+                    <p className="kicker">{pkg.transport} · {pkg.pickup}</p>
+                    <h3>{pkg.title}</h3>
+                    <p className="text-sm text-gray-600 mb-4">{pkg.route}</p>
                     <div className="flex flex-wrap gap-1.5 mb-4">
                       {tiers.slice(0, 2).map((tier) => (
                         <span
                           key={tier}
-                          className="text-xs px-2.5 py-1 rounded-full bg-[#014D4E]/8 text-[#014D4E] font-medium"
+                          className="text-xs px-2.5 py-1 rounded-full bg-forest/8 text-forest font-medium"
                         >
                           {tier}
                         </span>
                       ))}
                       {tiers.length > 2 && (
-                        <span className="text-xs px-2.5 py-1 rounded-full bg-gray-100 text-gray-500 font-medium">
+                        <span className="text-xs px-2.5 py-1 rounded-full bg-gray-100 text-gray-600 font-medium">
                           +{tiers.length - 2} more
                         </span>
                       )}
                     </div>
 
-                    <div className="mt-auto pt-4 border-t border-gray-100 flex items-end justify-between">
-                      <div>
-                        <p className="text-xs text-gray-400 uppercase tracking-wide">Starting from</p>
-                        <p className="text-2xl font-extrabold text-green-600 leading-none mt-1">{pkg.price}</p>
-                      </div>
-                      <span className="text-[#014D4E] font-semibold text-sm group-hover:translate-x-1 transition-transform flex items-center whitespace-nowrap">
-                        View Details <ArrowRight className="ml-1 w-4 h-4" />
-                      </span>
-                    </div>
+                  </div>
+                  <div className="fare">
+                    <span>
+                      From <b>{fromPrice(pkg.link, pkg.price)}</b> / person
+                      {soloPrice(pkg.link) && <small>{soloPrice(pkg.link)} for 1 traveller</small>}
+                    </span>
+                    <strong>View trip <ArrowRight size={17}/></strong>
                   </div>
                 </Link>
               </motion.div>
@@ -430,41 +374,49 @@ export function CharDhamPage() {
       <section className="py-16 md:py-20 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="bg-white rounded-2xl p-8 md:p-10 shadow-xl border border-gray-100 text-[#014D4E] relative overflow-hidden"
+            transition={{ duration: 0.42 }}
+            className="bg-white rounded-2xl p-8 md:p-10 shadow-sm border border-gray-100 text-forest relative overflow-hidden"
           >
             {/* Orange accent bar */}
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#FF6B35] to-[#ff8f5e]" />
-            <p className="text-[#FF6B35] font-medium tracking-wider uppercase text-sm mb-2 text-center">Book Now</p>
-            <h3 className="text-2xl font-bold mb-2 text-center">Book Your Yatra Now</h3>
-            <p className="text-center mb-8 text-gray-500">Fill the form and we'll contact you via WhatsApp</p>
+            <div className="absolute top-0 left-0 right-0 h-1 bg-cta" />
+            <p className="text-ember font-medium tracking-wider uppercase text-sm mb-2 text-center">Book Now</p>
+            <h2 className="mb-2 text-center">Plan your yatra</h2>
+            <p className="text-center mb-8 text-gray-500">Fill in the form, then send the prepared message in WhatsApp</p>
             
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-gray-700 mb-2">Full Name *</label>
+                  <label htmlFor="yatra-name" className="block text-gray-700 mb-2">Full Name *</label>
                   <input
                     type="text"
+                    id="yatra-name"
                     name="name"
+                    autoComplete="name"
+                    pattern={NAME_PATTERN}
                     required
                     value={formData.name}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#FF6B35] focus:border-transparent outline-none transition-all"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sea focus:border-transparent outline-none transition-all"
                     placeholder="Your name"
                   />
                 </div>
                 <div>
-                  <label className="block text-gray-700 mb-2">Phone *</label>
+                  <label htmlFor="yatra-phone" className="block text-gray-700 mb-2">Phone *</label>
                   <input
                     type="tel"
+                    id="yatra-phone"
                     name="phone"
+                    inputMode="tel"
+                    autoComplete="tel"
+                    pattern={PHONE_PATTERN}
+                    title={PHONE_HINT}
                     required
                     value={formData.phone}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#FF6B35] focus:border-transparent outline-none transition-all"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sea focus:border-transparent outline-none transition-all"
                     placeholder="+91 98765 43210"
                   />
                 </div>
@@ -472,26 +424,31 @@ export function CharDhamPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-gray-700 mb-2">Email</label>
+                  <label htmlFor="yatra-email" className="block text-gray-700 mb-2">Email</label>
                   <input
                     type="email"
+                    id="yatra-email"
                     name="email"
+                    autoComplete="email"
                     value={formData.email}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#FF6B35] focus:border-transparent outline-none transition-all"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sea focus:border-transparent outline-none transition-all"
                     placeholder="your@email.com (Optional)"
                   />
                 </div>
                 <div>
-                  <label className="block text-gray-700 mb-2">Number of People *</label>
+                  <label htmlFor="yatra-adults" className="block text-gray-700 mb-2">Number of People *</label>
                   <input
                     type="number"
+                    id="yatra-adults"
                     name="adults"
+                    max={99}
+                    inputMode="numeric"
                     required
                     min={1}
                     value={formData.adults}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#FF6B35] focus:border-transparent outline-none transition-all"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sea focus:border-transparent outline-none transition-all"
                     placeholder="e.g., 4"
                   />
                 </div>
@@ -499,13 +456,14 @@ export function CharDhamPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-gray-700 mb-2">Package Type *</label>
+                  <label htmlFor="yatra-packageType" className="block text-gray-700 mb-2">Package Type *</label>
                   <select
+                    id="yatra-packageType"
                     name="packageType"
                     required
                     value={formData.packageType}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#FF6B35] focus:border-transparent outline-none transition-all"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sea focus:border-transparent outline-none transition-all"
                   >
                     <option value="Chardham-Helicopter">Chardham Yatra by Helicopter</option>
                     <option value="kedarBadri">Kedarnath & Badrinath Package</option>
@@ -516,13 +474,14 @@ export function CharDhamPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-gray-700 mb-2">Pickup Point *</label>
+                  <label htmlFor="yatra-pickupPoint" className="block text-gray-700 mb-2">Pickup Point *</label>
                   <select
+                    id="yatra-pickupPoint"
                     name="pickupPoint"
                     required
                     value={formData.pickupPoint}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#FF6B35] focus:border-transparent outline-none transition-all"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sea focus:border-transparent outline-none transition-all"
                   >
                     {availablePickups[formData.packageType].map(pickup => (
                       <option key={pickup} value={pickup}>{pickup}</option>
@@ -532,54 +491,32 @@ export function CharDhamPage() {
               </div>
 
               <div>
-                <label className="block text-gray-700 mb-2">Preferred Departure Date *</label>
-                <div className="space-y-4">
-                  <select
-                    name="departure"
-                    required
-                    value={formData.departure}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#FF6B35] focus:border-transparent outline-none transition-all"
-                  >
-                    <option value="">Select departure date</option>
-                    {getCurrentDates().map((month) =>
-                      month.dates.map((date) => (
-                        <option key={`${month.month}-${date}`} value={`${month.month} - ${date}`}>
-                          {month.month} - {date}
-                        </option>
-                      ))
-                    )}
-                    <option value="Custom">Custom Date</option>
-                  </select>
-                  
-                  {formData.departure === 'Custom' && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: 'auto' }}
-                      exit={{ opacity: 0, height: 0 }}
-                      className="overflow-hidden"
-                    >
-                      <input
-                        type="date"
-                        name="customDepartureDate"
-                        required={formData.departure === 'Custom'}
-                        value={formData.customDepartureDate}
-                        onChange={handleChange}
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#FF6B35] focus:border-transparent outline-none transition-all"
-                      />
-                    </motion.div>
-                  )}
-                </div>
+                <label htmlFor="yatra-departure" className="block text-gray-700 mb-2">Preferred Departure Date *</label>
+                <input
+                  id="yatra-departure"
+                  type="date"
+                  name="departure"
+                  required
+                  min={todayISO()}
+                  aria-describedby="yatra-departure-note"
+                  value={formData.departure}
+                  onChange={handleChange}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sea focus:border-transparent outline-none transition-all"
+                />
+                <p id="yatra-departure-note" className="mt-1 text-sm text-gray-600">
+                  Dates for the next season are not published yet. Tell us when you would like to travel; availability is subject to confirmation.
+                </p>
               </div>
 
               <div>
-                <label className="block text-gray-700 mb-2">Special Requests</label>
+                <label htmlFor="yatra-message" className="block text-gray-700 mb-2">Special Requests</label>
                 <textarea
+                  id="yatra-message"
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
                   rows={3}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#FF6B35] focus:border-transparent outline-none transition-all"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sea focus:border-transparent outline-none transition-all"
                   placeholder="Any special requirements..."
                 />
               </div>
@@ -587,28 +524,26 @@ export function CharDhamPage() {
               <div className="flex justify-center">
                 <button
                   type="submit"
-                  className="px-10 bg-[#FF6B35] text-white h-14 rounded-full hover:bg-[#ff5722] transition-colors inline-flex items-center justify-center text-base group"
+                  className="px-10 bg-cta text-ink h-14 rounded-full hover:bg-cta-hover transition-colors inline-flex items-center justify-center text-base group"
                 >
-                  Send Inquiry via WhatsApp
+                  Continue to WhatsApp
                   <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </button>
               </div>
+              {sentUrl && <HandoffNotice url={sentUrl} />}
             </form>
           </motion.div>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 md:py-24 bg-gradient-to-br from-[#014D4E] via-[#016a6c] to-[#0a2e2f] relative overflow-hidden">
-        {/* Decorative elements */}
-        <div className="absolute top-0 right-0 w-72 h-72 bg-[#FF6B35]/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#25D366]/5 rounded-full blur-3xl" />
+      <section className="py-16 md:py-24 bg-[#063d3b] relative overflow-hidden">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.42 }}
           >
             <h2 className="text-2xl md:text-4xl font-bold mb-4 text-white">Ready to Begin Your Divine Journey?</h2>
             <p className="text-lg md:text-xl mb-10 text-gray-200 max-w-2xl mx-auto">
@@ -618,15 +553,14 @@ export function CharDhamPage() {
               href="https://wa.me/917819812625"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center bg-[#FF6B35] text-white h-14 px-8 rounded-full text-base font-semibold hover:bg-[#ff5722] transition-all shadow-lg shadow-[#FF6B35]/30 hover:shadow-xl hover:-translate-y-0.5"
+              className="inline-flex items-center bg-whatsapp text-white h-14 px-8 rounded-full text-base font-semibold hover:bg-whatsapp-dark transition-all shadow-sm hover:shadow-sm hover:-translate-y-0.5"
             >
-              WhatsApp Now for Instant Booking
+              Ask about your yatra on WhatsApp
               <ArrowRight className="ml-2 w-5 h-5" />
             </a>
           </motion.div>
         </div>
       </section>
-    </div>
+    </ExplorerPage>
   );
 }
-

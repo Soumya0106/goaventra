@@ -1,0 +1,178 @@
+.explorer {background:#faf9f6;color:#063d3b;font-family:"Segoe UI",sans-serif}
+.explorer :is(h1,h2,.trip h3,details summary) {font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em;line-height:1.1}
+.explorer h2 {font-size:clamp(1.9rem,3vw,3rem)}
+.explorer .wrap {width:min(89%,1216px);margin:auto}
+.vista {position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(540px,70vh,750px);background:#063d3b;color:white;padding:65px 0 115px}
+.vista>img,.pilgrim img,.vista:after {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.vista:after {content:"";background:linear-gradient(90deg,#031d22d9, #06272c65 58%,transparent),linear-gradient(0deg,#031d2266,transparent 55%);z-index:-1}
+.explorer .kicker {font:600 11px/1.45 "Segoe UI",sans-serif;letter-spacing:.17em;text-transform:uppercase;display:flex;gap:13px;align-items:center;margin-bottom:16px}
+.kicker:before {content:"";width:34px;height:2px;background:#f97345;flex-shrink:0}
+.vista h1 {font-size:clamp(44px,5.65vw,90px);line-height:1.04}
+.vista em {color:#ffead4}
+.intro {font-size:clamp(16px,1.3vw,21px);margin:22px 0 30px}
+.actions,.actions a,.scenes,.scenes span,.filters button,.fare,.fare strong,.cover span {display:flex;align-items:center;gap:10px}
+.actions>* ,.filters button {border-radius:50px;padding:14px 25px;font-size:15px;font-weight:600;cursor:pointer}
+.actions a {background:#ff895b;color:#152e2d}
+.actions button,.scenes button {background:#102d3033;border:1px solid #ffffffad;color:white}
+.actions button:hover,.scenes button:hover {background:#ffffff30}
+.actions a:hover {background:#ffa17d}
+.scenes {position:absolute;right:6%;bottom:95px}
+.scenes span {margin-right:10px;text-shadow:0 1px 4px black;font-weight:600}
+.scenes button {padding:8px;border-radius:50%;cursor:pointer}
+.explorer .finder {position:relative;margin-top:-49px;z-index:21}
+.filters {display:grid;grid-template-columns:1.3fr 1fr 1fr auto;align-items:center;background:white;padding:22px;border-radius:22px;box-shadow:0 14px 40px #12372e14}
+.filters label {padding:0 24px;font-weight:600;font-size:14px;min-width:0}
+.filters label+label {border-left:1px solid #dedfd8}
+.filters :is(input,select) {display:block;width:100%;margin-top:5px;font-weight:400;color:#566966;font-size:16px}
+.filters button {background:#063d3b;color:white;justify-content:center;padding-inline:34px}
+.filters button:hover {background:#12605e}
+.explorer .picks {padding:68px 0}
+.trip {background:white;border:1px solid #e4e5df;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;color:#063d3b}
+.cover {position:relative;overflow:hidden;aspect-ratio:1.58}
+.cover img {width:100%;height:100%;object-fit:cover;transition:transform .55s}
+.cover span {position:absolute;bottom:15px;left:16px;background:#fffffff2;padding:7px 12px;border-radius:30px;font-size:12px;font-weight:600}
+.trip .copy {padding:22px;flex:1}
+.trip .kicker {font-size:10px;margin-bottom:10px}
+.trip h3 {font-size:26px;margin-bottom:12px}
+.trip .copy p:last-child,.fare {font-size:14px;color:#566966}
+.fare {justify-content:space-between;flex-wrap:wrap;border-top:1px solid #e5e8e4;margin:0 20px;padding:18px 0;font-size:12px}
+.fare b {color:#063d3b;font-size:19px}
+.fare strong {color:#a53c18;font-size:14px;gap:4px}
+.pilgrim {display:flex;align-items:center;position:relative;isolation:isolate;overflow:hidden;border-radius:20px;margin-top:56px;padding:7% 5%;color:white;background:#022c2e}
+.pilgrim img {opacity:.55;mask-image:linear-gradient(90deg,transparent,#000 85%)}
+.vista.compact {min-height:315px;padding:64px 0}
+.compact h1 {font-size:clamp(38px,5vw,70px);max-width:950px}
+.detail .compact {min-height:385px}
+.detail details {border-top:1px solid #dce5e2;padding:20px 0}
+.detail details summary {font-size:23px;cursor:pointer}
+.detail summary span {color:#a53c18;font:600 15px "Segoe UI",sans-serif;margin-right:10px}
+.detail details p {margin-top:14px;color:#455757;line-height:1.75}
+.detail aside {box-shadow:0 14px 45px #073d3912;border-top:4px solid #063d3b}
+body:has(.explorer) nav:where(.site-nav) {box-shadow:none;background:#faf9f6}
+@media(max-width:850px){
+  .filters {grid-template-columns:1fr 1fr;gap:16px;padding:17px}
+  .filters label {padding:0 6px}
+  .filters label:first-child,.filters button {grid-column:1/-1}
+  .filters label:nth-child(2) {border:0}
+  .scenes {bottom:65px}
+  .vista h1 {font-size:clamp(30px,8.2vw,58px)}
+  .actions>* {padding:12px 15px;font-size:14px}
+  .actions {flex-wrap:wrap}
+  .vista {min-height:500px}
+  .explorer .picks {padding:42px 0}
+}
+/* Keep inactive landscapes behind the incoming photo during a dissolve. */
+.vista { overflow: clip }
+.landscape[aria-hidden="true"] { opacity: 0; z-index: -3 }
+
+.skip-link { position: fixed; left: 12px; top: -80px; z-index: 2000; padding: 12px 18px; border-radius: 10px; background: #063d3b; color: white; font-weight: 600 }
+.skip-link:focus { top: 12px; outline: 3px solid #f97345; outline-offset: 2px }
+.suggestions { animation: explorer-rise .18s ease-out }
+.breadcrumb { display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; list-style: none }
+.breadcrumb li:nth-child(2)::before { content: "/"; margin: 0 10px; opacity: .7 }
+.breadcrumb a { display: inline-block; padding: 6px 0 }
+
+@keyframes explorer-page {
+  from { opacity: .35 }
+}
+@keyframes explorer-rise {
+  from { opacity: 0; translate: 0 10px }
+}
+@keyframes explorer-nav {
+  to { background-color: white; box-shadow: 0 3px 18px #063d3b16 }
+}
+@keyframes explorer-depth {
+  from { translate: 0 -3% }
+  to { translate: 0 3% }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .explorer { animation: explorer-page .24s ease-out }
+  .landscape {
+    opacity: 1;
+    scale: 1.045;
+    transition: opacity .6s ease-in-out, scale 12s ease-out;
+  }
+  .landscape[aria-hidden="true"] {
+    scale: 1;
+    transition: opacity 0s .62s, scale 0s .62s;
+  }
+  @starting-style {
+    .landscape[aria-hidden="false"] { scale: 1 }
+  }
+
+  .vista .wrap > .kicker,
+  .vista.compact h1,
+  .vista h1 > span,
+  .vista:not(.compact) h1 em,
+  .vista .intro,
+  .vista .actions {
+    animation: explorer-rise .48s ease-out backwards;
+  }
+  .vista h1 > span, .vista:not(.compact) h1 em { display: inline-block }
+  .vista.compact h1, .vista h1 > span { animation-delay: 70ms }
+  .vista:not(.compact) h1 em { animation-delay: 140ms }
+  .vista .intro { animation-delay: 200ms }
+  .vista .actions { animation-delay: 250ms }
+
+  .trip[data-visible="false"]:not(:focus) { opacity: 0 }
+  .trip[data-visible="true"] {
+    animation: explorer-rise .42s ease-out backwards;
+  }
+  .trip:focus-visible { opacity: 1 !important; translate: none !important }
+  @media (min-width: 768px) {
+    .trip-slot:nth-child(3n+2) > .trip[data-visible="true"] { animation-delay: 65ms }
+    .trip-slot:nth-child(3n+3) > .trip[data-visible="true"] { animation-delay: 130ms }
+  }
+
+  .actions > *, .filters button, .scenes button, .trip, .explorer .lucide-arrow-right,
+  .fare svg, .scenes svg {
+    transition: transform .22s ease, background-color .22s ease, box-shadow .22s ease;
+  }
+  .explorer :is(.actions > *, .filters button, .scenes button, .trip):active {
+    transform: scale(.985);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .trip:hover { transform: translateY(-3px); box-shadow: 0 12px 32px #063d3b12 }
+    .trip:hover img { transform: scale(1.045) }
+    .trip:hover .fare svg { transform: translate(2px,-2px) }
+    .explorer :is(a,button):hover .lucide-arrow-right,
+    .scenes button:last-child:hover svg { transform: translateX(3px) }
+    .scenes button:first-of-type:hover svg { transform: translateX(-3px) }
+  }
+
+  /* Native disclosure controls retain keyboard and fallback behavior. */
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .detail details { interpolate-size: allow-keywords }
+    .detail details::details-content {
+      overflow: clip;
+      block-size: 0;
+      opacity: 0;
+      transition: block-size .26s ease, opacity .2s ease, content-visibility .26s allow-discrete;
+    }
+    .detail details[open]::details-content { block-size: auto; opacity: 1 }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    body:has(.explorer) nav:where(.site-nav) {
+      animation: explorer-nav linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90px;
+    }
+    @media (min-width: 900px) and (pointer: fine) {
+      .vista > img, .pilgrim img {
+        inset-block: -4%;
+        height: 108%;
+        animation: explorer-depth linear both;
+        animation-timeline: view();
+      }
+    }
+  }
+  @media (max-width: 767px) {
+    .landscape[aria-hidden="false"] { scale: 1.02 }
+    .trip[data-visible="true"] { animation-duration: .3s }
+    @starting-style {
+      .landscape[aria-hidden="false"] { scale: 1 }
+    }
+  }
+}

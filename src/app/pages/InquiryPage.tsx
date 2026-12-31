@@ -1,9 +1,12 @@
+import { ExplorerPage } from "../components/ExplorerPage";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
 import { allPackages } from "../data/packages";
 import { packageTitleToSlug } from "../data/packageRouting";
 import { packageDetailsBySlug } from "../data/packageDetails";
+import { HandoffNotice } from "../components/HandoffNotice";
+import { NAME_PATTERN, PHONE_HINT, PHONE_PATTERN, inquiryMessage, todayISO, useHandoff } from "../lib/inquiry";
 
 type InquiryFormData = {
   name: string;
@@ -61,10 +64,6 @@ export function InquiryPage() {
   }, [selectedPackagePickup, prefilledPickup, matchedPickup]);
 
   useEffect(() => {
-    document.title = "Package Inquiry | GoAventra";
-  }, []);
-
-  useEffect(() => {
     setFormData((prev) => ({
       ...prev,
       packageName: prefilledPackage || prev.packageName,
@@ -78,22 +77,29 @@ export function InquiryPage() {
     }
   }, [pickupOptions, formData.pickupPoint]);
 
+  const { sentUrl, send } = useHandoff();
+
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const message = `*Package Inquiry from GoAventra Website*\n\n*Name:* ${formData.name}\n*Phone:* ${formData.phone}\n*Email:* ${formData.email}\n*Number of People:* ${formData.travelers}\n*Package Type:* ${formData.packageName}\n*Pickup Point:* ${formData.pickupPoint}\n*Preferred Departure Date:* ${formData.departureDate}\n*Special Requests:* ${formData.specialRequests || "None"}`;
-    window.open(`https://wa.me/917819812625?text=${encodeURIComponent(message)}`, "_blank");
+    send(inquiryMessage("Package Inquiry from GoAventra Website", [
+      ["Name", formData.name],
+      ["Phone", formData.phone],
+      ["Email", formData.email],
+      ["Number of People", formData.travelers],
+      ["Package", formData.packageName],
+      ["Pickup Point", formData.pickupPoint],
+      ["Preferred Departure Date", formData.departureDate || "Flexible"],
+      ["Special Requests", formData.specialRequests],
+    ]));
   };
 
   return (
-    <section className="py-12 md:py-16 bg-[#f4f5f7]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 md:p-10">
-          <p className="text-center text-[#FF6B35] tracking-wider uppercase text-sm mb-2">Book Now</p>
-          <h1 className="text-center text-[#014D4E] text-3xl md:text-4xl mb-3">Book Your Yatra Now</h1>
-          <p className="text-center text-gray-500 mb-8">
-            Fill the form and we&apos;ll contact you via WhatsApp
-          </p>
-
+    <ExplorerPage variant="inquiry" photo="lake" label="Trip planning"
+      title="Plan your" accent="journey" intro="Share your travel details and we’ll get in touch on WhatsApp.">
+      <div className="wrap request">
+        <div className="paper">
+          <p className="kicker">Booking inquiry</p>
+          <h2 className="mb-7">Your travel details</h2>
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
@@ -104,9 +110,11 @@ export function InquiryPage() {
                   id="inq-name"
                   type="text"
                   required
+                  autoComplete="name"
+                  pattern={NAME_PATTERN}
                   value={formData.name}
                   onChange={(e) => setFormData((prev) => ({ ...prev, name: e.target.value }))}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#FF6B35] focus:border-transparent outline-none"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sea focus:border-transparent outline-none"
                   placeholder="Your name"
                 />
               </div>
@@ -118,9 +126,13 @@ export function InquiryPage() {
                   id="inq-phone"
                   type="tel"
                   required
+                  inputMode="tel"
+                  autoComplete="tel"
+                  pattern={PHONE_PATTERN}
+                  title={PHONE_HINT}
                   value={formData.phone}
                   onChange={(e) => setFormData((prev) => ({ ...prev, phone: e.target.value }))}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#FF6B35] focus:border-transparent outline-none"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sea focus:border-transparent outline-none"
                   placeholder="+91 98765 43210"
                 />
               </div>
@@ -135,9 +147,10 @@ export function InquiryPage() {
                   id="inq-email"
                   type="email"
                   required
+                  autoComplete="email"
                   value={formData.email}
                   onChange={(e) => setFormData((prev) => ({ ...prev, email: e.target.value }))}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#FF6B35] focus:border-transparent outline-none"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sea focus:border-transparent outline-none"
                   placeholder="your@email.com"
                 />
               </div>
@@ -150,9 +163,11 @@ export function InquiryPage() {
                   type="number"
                   required
                   min={1}
+                  max={99}
+                  inputMode="numeric"
                   value={formData.travelers}
                   onChange={(e) => setFormData((prev) => ({ ...prev, travelers: e.target.value }))}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#FF6B35] focus:border-transparent outline-none"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sea focus:border-transparent outline-none"
                   placeholder="e.g., 4"
                 />
               </div>
@@ -177,7 +192,7 @@ export function InquiryPage() {
                       pickupPoint: inferredPickup || "On Request",
                     }));
                   }}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#FF6B35] focus:border-transparent outline-none"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sea focus:border-transparent outline-none"
                 >
                   <option value="">Select package</option>
                   {packageOptions.map((pkg) => (
@@ -195,7 +210,7 @@ export function InquiryPage() {
                   id="inq-pickup"
                   value={formData.pickupPoint}
                   onChange={(e) => setFormData((prev) => ({ ...prev, pickupPoint: e.target.value }))}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#FF6B35] focus:border-transparent outline-none"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sea focus:border-transparent outline-none"
                 >
                   {pickupOptions.map((pickup) => (
                     <option key={pickup} value={pickup}>
@@ -213,10 +228,13 @@ export function InquiryPage() {
               <input
                 id="inq-departure"
                 type="date"
+                min={todayISO()}
+                aria-describedby="inq-departure-note"
                 value={formData.departureDate}
                 onChange={(e) => setFormData((prev) => ({ ...prev, departureDate: e.target.value }))}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#FF6B35] focus:border-transparent outline-none"
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sea focus:border-transparent outline-none"
               />
+              <p id="inq-departure-note" className="mt-1 text-sm text-gray-600">Availability is subject to confirmation.</p>
             </div>
 
             <div>
@@ -228,7 +246,7 @@ export function InquiryPage() {
                 rows={4}
                 value={formData.specialRequests}
                 onChange={(e) => setFormData((prev) => ({ ...prev, specialRequests: e.target.value }))}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#FF6B35] focus:border-transparent outline-none"
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sea focus:border-transparent outline-none"
                 placeholder="Any special requirements..."
               />
             </div>
@@ -236,15 +254,16 @@ export function InquiryPage() {
             <div className="flex justify-center pt-2">
               <button
                 type="submit"
-                className="px-10 h-14 rounded-full bg-[#FF6B35] text-white hover:bg-[#ff5722] transition-colors inline-flex items-center justify-center"
+                className="px-10 h-14 rounded-full bg-cta text-ink hover:bg-cta-hover transition-colors inline-flex items-center justify-center"
               >
-                Send Inquiry via WhatsApp
+                Continue to WhatsApp
                 <ArrowRight className="ml-2 w-5 h-5" />
               </button>
             </div>
+            {sentUrl && <HandoffNotice url={sentUrl} />}
           </form>
         </div>
       </div>
-    </section>
+    </ExplorerPage>
   );
 }

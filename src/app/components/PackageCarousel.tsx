@@ -41,7 +41,7 @@ function NextArrow(props: any) {
   return (
     <button
       onClick={onClick}
-      className="absolute -right-4 top-1/2 -translate-y-1/2 z-10 bg-white/90 hover:bg-white text-[#014D4E] p-3 rounded-full shadow-lg transition-all hover:scale-110 hidden md:flex items-center justify-center"
+      className="absolute -right-4 top-1/2 -translate-y-1/2 z-10 bg-white/90 hover:bg-white text-forest p-3 rounded-full shadow-lg transition-all hover:scale-110 hidden md:flex items-center justify-center"
       aria-label="Next slide"
     >
       <ChevronRight className="w-6 h-6" />
@@ -54,7 +54,7 @@ function PrevArrow(props: any) {
   return (
     <button
       onClick={onClick}
-      className="absolute -left-4 top-1/2 -translate-y-1/2 z-10 bg-white/90 hover:bg-white text-[#014D4E] p-3 rounded-full shadow-lg transition-all hover:scale-110 hidden md:flex items-center justify-center"
+      className="absolute -left-4 top-1/2 -translate-y-1/2 z-10 bg-white/90 hover:bg-white text-forest p-3 rounded-full shadow-lg transition-all hover:scale-110 hidden md:flex items-center justify-center"
       aria-label="Previous slide"
     >
       <ChevronLeft className="w-6 h-6" />
@@ -107,11 +107,11 @@ export function PackageCarousel({
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl md:text-4xl text-[#014D4E] font-semibold mb-4">
+          <h2 className="text-3xl md:text-4xl text-forest font-semibold mb-4">
             {title}
           </h2>
           <p className="text-gray-600 max-w-2xl mx-auto">{subtitle}</p>
-          <div className="w-20 h-1 bg-[#FF6B35] mx-auto mt-6" />
+          <div className="w-20 h-1 bg-cta mx-auto mt-6" />
         </motion.div>
 
         <div className="carousel-wrapper relative px-0 md:px-6 touch-pan-y">
@@ -135,17 +135,17 @@ export function PackageCarousel({
                       <p className="text-white/90 text-sm font-medium tracking-wide mb-6 uppercase">
                         {pkg.duration}
                       </p>
-                      <div className="h-1 w-12 bg-[#FF6B35] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-center" />
+                      <div className="h-1 w-12 bg-cta transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-center" />
                       
                       <div className="mt-8 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
-                        <span className="inline-block px-6 py-2 bg-white text-[#014D4E] rounded-full text-sm font-bold shadow-lg">
+                        <span className="inline-block px-6 py-2 bg-white text-forest rounded-full text-sm font-bold shadow-lg">
                           {pkg.price}
                         </span>
                       </div>
                     </div>
 
                     {pkg.featured && (
-                      <div className="absolute top-4 left-4 bg-[#FF6B35] text-white px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase">
+                      <div className="absolute top-4 left-4 bg-cta text-ink px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase">
                         Featured
                       </div>
                     )}
@@ -170,7 +170,7 @@ export function PackageCarousel({
         >
           <Link
             to="/packages"
-            className="inline-flex items-center text-[#014D4E] font-bold text-lg hover:text-[#FF6B35] transition-colors group"
+            className="inline-flex items-center text-forest font-bold text-lg hover:text-ember transition-colors group"
           >
             Explore All Packages
             <ArrowRight className="ml-2 w-6 h-6 group-hover:translate-x-2 transition-transform" />

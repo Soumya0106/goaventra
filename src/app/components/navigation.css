@@ -1,0 +1,179 @@
+.site-nav, .site-footer, .trip-inquiry, .inquiry-options {
+  font-family: "Segoe UI", sans-serif;
+  color: #063d3b;
+  font-size: 15px;
+}
+.site-nav, .site-footer, .trip-inquiry { --accent: #ff895b }
+:is(.site-nav,.site-footer,.trip-inquiry) button { cursor:pointer }
+:is(.site-nav,.site-footer,.trip-inquiry) :is(button,a):focus-visible {
+  outline: 2px solid #ed774d; outline-offset: 2px;
+}
+.site-nav {
+  position:fixed; inset:0 0 auto; z-index:40; background:#faf9f6;
+  border-bottom:1px solid #063d3b12; --bar:80px;
+}
+.nav-row, .footer-grid, .footer-base { width:min(89%,1216px); margin:auto }
+.nav-row, .nav-list, .nav-entry, .nav-tools, .booking-links, .socials, .footer-base {
+  display:flex; align-items:center;
+}
+.nav-row { height:var(--bar); justify-content:space-between; gap:20px }
+.brand-mark { display:block; width:155px; height:60px; overflow:hidden }
+.brand-mark img { width:100%; height:100%; object-fit:cover }
+.nav-list { gap:clamp(16px,2vw,34px); font-weight:500 }
+.nav-entry { position:relative }
+.nav-entry > a { position:relative; padding:12px 0; white-space:nowrap }
+.nav-entry > a::after {
+  content:""; position:absolute; inset:auto 0 3px; height:2px; background:#f27747;
+  transform:scaleX(0); transform-origin:left;
+}
+.nav-entry > a:is(.active,:hover)::after { transform:scaleX(1) }
+.nav-entry button { padding:12px 6px }
+.nav-entry button[aria-expanded=true] svg { transform:rotate(180deg) }
+.nav-tools { order:1 }
+.booking-links { gap:12px }
+.nav-icon, .book-link, .socials a, .footer-base button, .trip-inquiry header button, .inquiry-send button {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  border-radius:99px; min-width:42px; min-height:42px;
+}
+.nav-icon:hover { background:#e8efea }
+.book-link, .inquiry-send button { padding:0 21px; background:var(--accent); color:#172f2e; font-weight:600 }
+.book-link:hover, .inquiry-send button:hover { background:#ffa17d }
+.nav-list .booking-links, .nav-tools .booking-links span, .menu-toggle { display:none }
+#trip-types, #travel-search, .nav-list[data-open=true] {
+  background:#faf9f6; box-shadow:0 18px 34px #052c291a;
+}
+#trip-types { position:absolute; top:100%; left:-16px; width:223px; padding:10px; border-radius:16px }
+#trip-types a, #travel-search form > a { display:flex; padding:13px; border-radius:10px; justify-content:space-between }
+#trip-types a:hover, #travel-search form > a:hover { background:#e7ede8 }
+#travel-search, .nav-list[data-open=true] {
+  position:absolute; inset:100% 0 auto; max-height:calc(100dvh - var(--bar) - 60px);
+  overflow:auto; overscroll-behavior:contain; border-top:1px solid #063d3b17;
+}
+#travel-search form { max-width:760px; margin:auto; padding:20px }
+#travel-search form > div {
+  display:flex; align-items:center; gap:12px; background:white;
+  border:1px solid #ccd9d3; padding:6px 6px 6px 16px; border-radius:36px;
+}
+#travel-search form > div:focus-within { border-color:#12605e }
+#travel-search input { flex:1; min-width:0; font-size:16px; outline:none }
+#travel-search a svg { flex:none }
+.site-footer { background:#063d3b; color:#d2e2dd; padding:60px 0 40px; line-height:1.65 }
+.footer-grid {
+  display:grid; grid-template-columns:1.35fr .8fr .8fr 1.3fr; gap:clamp(22px,4vw,64px);
+  padding-bottom:48px;
+}
+.footer-brand .brand-mark { background:#faf9f6; border-radius:12px; padding:0 9px; width:165px }
+.footer-brand p { margin:20px 0; max-width:295px }
+.socials { gap:10px }
+.socials a, .footer-base button { border:1px solid #ffffff42 }
+.site-footer h3 { font:400 25px/1.2 Georgia,serif; color:#fff7eb; margin:8px 0 18px }
+.footer-grid > div:not(.footer-brand,.footer-contact) > a, .footer-contact a { display:block; padding-block:5px }
+.footer-contact > div, .footer-contact > a { display:flex; gap:12px; align-items:baseline; margin-bottom:10px }
+.footer-contact svg { color:#ff9d78; flex:none; align-self:flex-start; margin-top:5px }
+.footer-contact > div:first-of-type svg { margin-top:9px }
+.footer-contact p + p { margin-top:6px }
+.site-footer :is(a,button):hover { color:#ffaf8c }
+.footer-base { border-top:1px solid #ffffff30; padding-top:24px; gap:24px; font-size:13px; flex-wrap:wrap }
+.footer-base p { margin-right:auto }
+.footer-base button { margin-right:60px }
+
+.inquiry-shade { position:fixed; inset:0; z-index:60; background:#041e20ac; backdrop-filter:blur(5px) }
+.trip-inquiry {
+  position:fixed; z-index:61; top:50%; left:50%; transform:translate(-50%,-50%);
+  width:min(640px,94%); max-height:92dvh; display:flex; flex-direction:column;
+  background:#faf9f6; border-radius:24px; overflow:hidden; box-shadow:0 24px 90px #041e204d;
+}
+.trip-inquiry header {
+  position:relative; isolation:isolate; display:flex; align-items:center; justify-content:space-between;
+  padding:22px 28px; color:white; background:#063d3b; flex:none;
+}
+.trip-inquiry header img {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-1;
+  mask-image:linear-gradient(90deg, transparent,#0009);
+}
+.trip-inquiry header p { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.17em }
+.trip-inquiry header h2 { font:400 36px/1.16 Georgia,serif; letter-spacing:-.04em; margin-top:5px }
+.trip-inquiry em { color:#ffe5ca }
+.trip-inquiry header button { background:#042b2d80; border:1px solid #ffffff70 }
+.trip-inquiry header button:hover { background:#063d3b }
+.trip-inquiry form { display:flex; flex-direction:column; min-height:0 }
+.inquiry-fields { overflow-y:auto; overscroll-behavior:contain; padding:18px 28px; display:grid; gap:13px }
+.inquiry-fields > p { color:#536765; font-size:14px }
+.inquiry-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px }
+.inquiry-fields > *, .inquiry-pair > * { min-width:0 }
+.inquiry-fields label { font-size:13px; font-weight:600; color:#123e3b; margin-bottom:5px }
+.inquiry-fields :is(input,textarea,select,[role=combobox]) {
+  display:flex; width:100%; max-width:100%; min-width:0; min-height:42px; padding:10px 12px;
+  border:1px solid #d4dfd9; border-radius:10px; background:white; color:#173e3b; box-shadow:none;
+}
+.inquiry-fields [role=combobox] { height:auto; text-align:left }
+.inquiry-fields [role=combobox] span { display:block; white-space:normal; line-height:1.35 }
+.inquiry-fields [aria-invalid=true] { border-color:#be3823 }
+.inquiry-fields textarea { resize:vertical }
+.inquiry-fields :is(input,textarea,select,[role=combobox]):focus {
+  border-color:#12605e; box-shadow:0 0 0 3px #12605e20; outline:none;
+}
+.inquiry-options { max-width:min(430px,calc(100vw - 24px)); max-height:min(300px,var(--radix-select-content-available-height)) }
+.inquiry-options [role=option] { min-height:40px; white-space:normal }
+.inquiry-options [data-highlighted] { background:#e7f0eb; color:#063d3b }
+.inquiry-send { padding:14px 28px; border-top:1px solid #dce5df }
+.inquiry-send button { width:100%; min-height:48px }
+
+@media(max-width:1023px) {
+  .nav-list, .nav-tools .booking-links { display:none }
+  .nav-list[data-open=true] { display:block; padding:6px 5.5% 22px }
+  .menu-toggle, .nav-list .booking-links { display:flex }
+  .nav-list .booking-links { margin-top:18px; justify-content:space-between }
+  .nav-entry { flex-wrap:wrap; border-bottom:1px solid #063d3b17 }
+  .nav-entry > a { font:400 22px/1.25 Georgia,serif; flex:1 }
+  .nav-entry > a.active { color:#ad431d }
+  .nav-entry > a::after { display:none }
+  .nav-entry button { padding:14px }
+  #trip-types { position:static; width:100%; box-shadow:none; padding:0 0 12px }
+  .footer-grid { grid-template-columns:1fr 1fr }
+  .footer-base button { margin-right:0 }
+}
+@media(max-width:767px) {
+  .site-nav { --bar:64px }
+  .brand-mark { width:130px; height:52px }
+  .nav-tools .nav-icon { width:44px; height:44px }
+  #travel-search form { padding:12px }
+  #travel-search .book-link { padding-inline:13px }
+  .site-footer { padding:36px 0 calc(84px + env(safe-area-inset-bottom)) }
+  .footer-brand,.footer-contact { grid-column:1/-1 }
+  .footer-grid { padding-bottom:22px; gap:22px 12px; font-size:14px }
+  .site-footer h3 { font-size:22px; margin-bottom:12px }
+  .footer-grid a:not(.brand-mark) { min-height:40px }
+  .footer-base { gap:14px; position:relative }
+  .footer-base p { width:100%; padding-right:52px }
+  .footer-base button { position:absolute; top:20px; right:0 }
+  .inquiry-fields :is(input,textarea,select,[role=combobox]) { font-size:16px }
+}
+@media(max-width:580px) {
+  .trip-inquiry { width:100%; top:auto; left:0; bottom:0; transform:none; border-radius:22px 22px 0 0; max-height:94dvh }
+  .trip-inquiry header { padding:16px 20px }
+  .trip-inquiry header h2 { font-size:29px }
+  .inquiry-fields { padding:16px 20px; gap:16px }
+  .inquiry-pair { grid-template-columns:minmax(0,1fr) }
+  .inquiry-send { padding:12px 20px calc(12px + env(safe-area-inset-bottom)) }
+}
+@media(max-height:500px) {
+  .trip-inquiry header { padding:8px 18px }
+  .trip-inquiry header p { display:none }
+  .trip-inquiry header h2 { font-size:24px }
+  .inquiry-send { padding-block:6px }
+}
+@keyframes nav-enter { from { opacity:0; translate:0 -6px } }
+@keyframes inquiry-enter { from { opacity:0; translate:0 12px } }
+@media(prefers-reduced-motion:no-preference) {
+  .nav-entry > a::after, .nav-entry svg, .book-link svg, .inquiry-send svg { transition:transform .22s }
+  .site-footer a, .book-link, .nav-icon, .inquiry-send button { transition:color .2s,background-color .2s }
+  .book-link:hover svg { transform:translate(2px,-2px) }
+  .inquiry-send button:hover svg { transform:translateX(3px) }
+  #trip-types, #travel-search, .nav-list[data-open=true] { animation:nav-enter .2s ease-out }
+  .trip-inquiry { animation:inquiry-enter .22s ease-out }
+  .inquiry-shade { animation:explorer-page .2s ease-out }
+}
+
+.saved-link { position: relative }
+.saved-link b { position: absolute; top: 1px; right: 0; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 99px; background: #a53c18; color: #fff; font-size: 11px; line-height: 18px; text-align: center }

@@ -1,0 +1,57 @@
+.lightbox-shade { position: fixed; inset: 0; z-index: 70; background: #031a1c }
+.lightbox {
+  position: fixed; inset: 0; z-index: 71; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr);
+  color: #faf9f6; font-family: "Segoe UI", sans-serif;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.lightbox header { display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; font-size: 14px; font-variant-numeric: tabular-nums }
+.lightbox button { cursor: pointer }
+.lightbox header button, .lightbox-prev, .lightbox-next {
+  display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid #ffffff59; background: #031a1ca8;
+}
+.lightbox button:hover { border-color: #fff }
+.lightbox button:focus-visible { outline: 2px solid #f97345; outline-offset: 2px }
+.lightbox-stage { position: relative; display: grid; place-items: center; min-height: 0; padding: 0 72px; touch-action: pan-y pinch-zoom; user-select: none }
+.lightbox-stage img { grid-area: 1 / 1; max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; border-radius: 6px; opacity: 0 }
+.lightbox-stage img[data-ready="true"] { opacity: 1 }
+.lightbox-stage { grid-template-rows: minmax(0, 1fr); grid-template-columns: minmax(0, 1fr) }
+.lightbox-spinner { grid-area: 1 / 1; width: 38px; height: 38px; border-radius: 50%; border: 3px solid #ffffff30; border-top-color: #fff }
+.lightbox-failed { text-align: center; display: grid; justify-items: center; gap: 12px }
+.lightbox-failed button { min-height: 44px; padding: 0 22px; border-radius: 99px; border: 1px solid #ffffff80 }
+.lightbox-prev, .lightbox-next { position: absolute; top: 50%; translate: 0 -50% }
+.lightbox-prev { left: max(14px, env(safe-area-inset-left)) }
+.lightbox-next { right: max(14px, env(safe-area-inset-right)) }
+.lightbox footer { padding: 14px 18px 16px; text-align: center; min-width: 0 }
+.lightbox footer h2 { font: 400 22px/1.3 Georgia, serif }
+.lightbox footer > p { color: #b9d0ca; font-size: 14px; margin-top: 2px }
+.lightbox-strip { position: relative; display: flex; gap: 8px; overflow-x: auto; justify-content: safe center; padding: 12px 3px 3px; scrollbar-width: none }
+.lightbox-strip button { flex: none; width: 66px; height: 46px; border-radius: 7px; overflow: hidden; border: 2px solid transparent; opacity: .6; background: #2b4a4b }
+.lightbox-strip button[aria-current] { border-color: #ff895b; opacity: 1 }
+.lightbox-strip img { width: 100%; height: 100%; object-fit: cover }
+@media (max-width: 640px) {
+  .lightbox-stage { padding: 0 8px }
+  .lightbox-prev, .lightbox-next { top: auto; bottom: calc(150px + env(safe-area-inset-bottom)); translate: none }
+}
+@media (max-height: 520px) {
+  .lightbox-strip { display: none }
+  .lightbox footer { padding-block: 6px }
+  .lightbox header { padding-block: 6px }
+}
+@keyframes lightbox-spin { to { rotate: 1turn } }
+.lightbox-spinner { animation: lightbox-spin .8s linear infinite }
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox, .lightbox-shade { animation: explorer-page .2s ease-out }
+  .lightbox-stage img { transition: opacity .25s ease-out }
+}
+
+/* Gallery tiles that open the viewer. */
+.journal .photo-grid > button { position: relative; display: block; overflow: hidden; min-width: 0; padding: 0; text-align: left; cursor: zoom-in; background: #dfe8e4; border: 1px solid #e6e6de; border-radius: 18px }
+.journal .photo-grid > button:focus-visible { outline: 3px solid #f97345; outline-offset: 3px }
+.journal .photo-grid > button img { width: 100%; height: 100%; object-fit: cover }
+.journal .photo-grid .tile-label { position: absolute; inset: auto 0 0; padding: 44px 20px 18px; color: #fff; background: linear-gradient(0deg, #031d22e0, transparent) }
+.journal .photo-grid .tile-label strong { display: block; font: 400 clamp(20px, 1.8vw, 30px)/1.15 Georgia, serif }
+.journal .photo-grid .tile-label small { display: block; margin-top: 4px; font-size: 14px; color: #d8e6e2 }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .journal .photo-grid > button img { transition: transform .5s ease-out }
+  .journal .photo-grid > button:hover img { transform: scale(1.04) }
+}

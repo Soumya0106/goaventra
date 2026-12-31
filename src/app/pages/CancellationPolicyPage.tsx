@@ -1,6 +1,5 @@
-import { useEffect } from "react";
+import { ExplorerPage } from "../components/ExplorerPage";
 import {
-  FileText,
   AlertCircle,
   Calendar,
   RefreshCw,
@@ -9,39 +8,30 @@ import {
 } from "lucide-react";
 
 export function CancellationPolicyPage() {
-  useEffect(() => {
-    document.title = "Cancellation Policy | GoAventra";
-  }, []);
-
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white">
-      {/* Hero Section */}
-      <div className="bg-gradient-to-r from-[#014D4E] to-[#0F766E] text-white py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-center mb-4">
-            <FileText className="w-12 h-12 mr-4" />
-            <h1 className="text-4xl md:text-5xl font-bold">
-              Cancellation Policy
-            </h1>
-          </div>
-          <p className="text-xl text-center text-blue-100 max-w-3xl mx-auto">
-            At GoAventra, we understand that travel plans may
-            change. This cancellation policy applies to all
-            domestic and international travel packages and is
-            designed to be transparent, fair, and easy to
-            understand.
-          </p>
-        </div>
-      </div>
-
+    <ExplorerPage variant="policy" photo="badrinath" label="Booking guide"
+      title="Cancellation" accent="policy"
+      intro="At GoAventra, we understand that travel plans may change. This cancellation policy applies to all domestic and international travel packages and is designed to be transparent, fair, and easy to understand.">
       {/* Main Content */}
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="wrap reading">
+        <aside>
+          <p className="kicker">On this page</p>
+          <div className="contents">
+              <a href="#section-1">1. Cancellation by Customer</a>
+              <a href="#section-2">2. Cancellation by GoAventra</a>
+              <a href="#section-3">3. Modifications & Date Changes</a>
+              <a href="#section-4">4. Group Bookings</a>
+              <a href="#section-5">5. Travel Insurance Recommendation</a>
+              <a href="#section-6">6. Refund Processing</a>
+          </div>
+        </aside>
+        <article>
         {/* Section 1: Customer Cancellations */}
-        <section className="mb-12">
-          <div className="bg-white rounded-lg shadow-lg p-8 border-l-4 border-[#FF6B35]">
+        <section id="section-1">
+          <div className="chapter">
             <div className="flex items-center mb-6">
-              <AlertCircle className="w-8 h-8 text-[#FF6B35] mr-3" />
-              <h2 className="text-3xl font-bold text-[#014D4E]">
+              <AlertCircle className="w-8 h-8 text-ember mr-3" />
+              <h2 className="text-3xl font-bold text-forest">
                 1. Cancellation by Customer
               </h2>
             </div>
@@ -170,11 +160,11 @@ export function CancellationPolicyPage() {
         </section>
 
         {/* Section 2: Cancellation by GoAventra */}
-        <section className="mb-12">
-          <div className="bg-white rounded-lg shadow-lg p-8 border-l-4 border-[#014D4E]">
+        <section id="section-2">
+          <div className="chapter">
             <div className="flex items-center mb-6">
-              <RefreshCw className="w-8 h-8 text-[#014D4E] mr-3" />
-              <h2 className="text-3xl font-bold text-[#014D4E]">
+              <RefreshCw className="w-8 h-8 text-forest mr-3" />
+              <h2 className="text-3xl font-bold text-forest">
                 2. Cancellation by GoAventra
               </h2>
             </div>
@@ -186,7 +176,7 @@ export function CancellationPolicyPage() {
             </p>
             <ul className="space-y-3 text-gray-700">
               <li className="flex items-start">
-                <span className="text-[#FF6B35] font-bold mr-3">
+                <span className="text-ember font-bold mr-3">
                   ✓
                 </span>
                 <span>
@@ -195,7 +185,7 @@ export function CancellationPolicyPage() {
                 </span>
               </li>
               <li className="flex items-start">
-                <span className="text-[#FF6B35] font-bold mr-3">
+                <span className="text-ember font-bold mr-3">
                   ✓
                 </span>
                 <span>
@@ -212,24 +202,24 @@ export function CancellationPolicyPage() {
         </section>
 
         {/* Section 3: Modifications */}
-        <section className="mb-12">
-          <div className="bg-white rounded-lg shadow-lg p-8 border-l-4 border-[#FF6B35]">
+        <section id="section-3">
+          <div className="chapter">
             <div className="flex items-center mb-6">
-              <Calendar className="w-8 h-8 text-[#FF6B35] mr-3" />
-              <h2 className="text-3xl font-bold text-[#014D4E]">
+              <Calendar className="w-8 h-8 text-ember mr-3" />
+              <h2 className="text-3xl font-bold text-forest">
                 3. Modifications & Date Changes
               </h2>
             </div>
             <ul className="space-y-3 text-gray-700">
               <li className="flex items-start">
-                <span className="text-[#014D4E] mr-2">•</span>
+                <span className="text-forest mr-2">•</span>
                 <span>
                   Requests to change travel dates or itineraries
                   are subject to availability.
                 </span>
               </li>
               <li className="flex items-start">
-                <span className="text-[#014D4E] mr-2">•</span>
+                <span className="text-forest mr-2">•</span>
                 <span>
                   Requests must be made{" "}
                   <strong>
@@ -239,7 +229,7 @@ export function CancellationPolicyPage() {
                 </span>
               </li>
               <li className="flex items-start">
-                <span className="text-[#014D4E] mr-2">•</span>
+                <span className="text-forest mr-2">•</span>
                 <span>
                   Additional charges may apply for international
                   trips due to flight changes, hotel
@@ -251,17 +241,17 @@ export function CancellationPolicyPage() {
         </section>
 
         {/* Section 4: Group Bookings */}
-        <section className="mb-12">
-          <div className="bg-white rounded-lg shadow-lg p-8 border-l-4 border-[#014D4E]">
+        <section id="section-4">
+          <div className="chapter">
             <div className="flex items-center mb-6">
-              <Users className="w-8 h-8 text-[#014D4E] mr-3" />
-              <h2 className="text-3xl font-bold text-[#014D4E]">
+              <Users className="w-8 h-8 text-forest mr-3" />
+              <h2 className="text-3xl font-bold text-forest">
                 4. Group Bookings
               </h2>
             </div>
             <ul className="space-y-3 text-gray-700">
               <li className="flex items-start">
-                <span className="text-[#014D4E] mr-2">•</span>
+                <span className="text-forest mr-2">•</span>
                 <span>
                   For group trips, cancellation terms may differ
                   and will be communicated at the time of
@@ -269,7 +259,7 @@ export function CancellationPolicyPage() {
                 </span>
               </li>
               <li className="flex items-start">
-                <span className="text-[#014D4E] mr-2">•</span>
+                <span className="text-forest mr-2">•</span>
                 <span>
                   Large group bookings may require earlier
                   payments or stricter cancellation rules.
@@ -280,11 +270,11 @@ export function CancellationPolicyPage() {
         </section>
 
         {/* Section 5: Travel Insurance */}
-        <section className="mb-12">
-          <div className="bg-white rounded-lg shadow-lg p-8 border-l-4 border-[#FF6B35]">
+        <section id="section-5">
+          <div className="chapter">
             <div className="flex items-center mb-6">
-              <Shield className="w-8 h-8 text-[#FF6B35] mr-3" />
-              <h2 className="text-3xl font-bold text-[#014D4E]">
+              <Shield className="w-8 h-8 text-ember mr-3" />
+              <h2 className="text-3xl font-bold text-forest">
                 5. Travel Insurance Recommendation
               </h2>
             </div>
@@ -294,7 +284,7 @@ export function CancellationPolicyPage() {
             </p>
             <div className="grid md:grid-cols-2 gap-4">
               <div className="flex items-start">
-                <span className="text-[#FF6B35] font-bold mr-2">
+                <span className="text-ember font-bold mr-2">
                   ✓
                 </span>
                 <span className="text-gray-700">
@@ -302,7 +292,7 @@ export function CancellationPolicyPage() {
                 </span>
               </div>
               <div className="flex items-start">
-                <span className="text-[#FF6B35] font-bold mr-2">
+                <span className="text-ember font-bold mr-2">
                   ✓
                 </span>
                 <span className="text-gray-700">
@@ -310,7 +300,7 @@ export function CancellationPolicyPage() {
                 </span>
               </div>
               <div className="flex items-start">
-                <span className="text-[#FF6B35] font-bold mr-2">
+                <span className="text-ember font-bold mr-2">
                   ✓
                 </span>
                 <span className="text-gray-700">
@@ -318,7 +308,7 @@ export function CancellationPolicyPage() {
                 </span>
               </div>
               <div className="flex items-start">
-                <span className="text-[#FF6B35] font-bold mr-2">
+                <span className="text-ember font-bold mr-2">
                   ✓
                 </span>
                 <span className="text-gray-700">
@@ -330,17 +320,17 @@ export function CancellationPolicyPage() {
         </section>
 
         {/* Section 6: Refund Processing */}
-        <section className="mb-12">
-          <div className="bg-white rounded-lg shadow-lg p-8 border-l-4 border-[#014D4E]">
+        <section id="section-6">
+          <div className="chapter">
             <div className="flex items-center mb-6">
-              <RefreshCw className="w-8 h-8 text-[#FF6B35] mr-3" />
-              <h2 className="text-3xl font-bold text-[#014D4E]">
+              <RefreshCw className="w-8 h-8 text-ember mr-3" />
+              <h2 className="text-3xl font-bold text-forest">
                 6. Refund Processing
               </h2>
             </div>
             <ul className="space-y-3 text-gray-700">
               <li className="flex items-start">
-                <span className="text-[#014D4E] mr-2">•</span>
+                <span className="text-forest mr-2">•</span>
                 <span>
                   Refunds will be processed within{" "}
                   <strong>14 working days</strong> via the
@@ -348,7 +338,7 @@ export function CancellationPolicyPage() {
                 </span>
               </li>
               <li className="flex items-start">
-                <span className="text-[#014D4E] mr-2">•</span>
+                <span className="text-forest mr-2">•</span>
                 <span>
                   For international payments, additional bank
                   processing time or currency conversion may
@@ -360,7 +350,7 @@ export function CancellationPolicyPage() {
         </section>
 
         {/* Agreement Notice */}
-        <div className="bg-gradient-to-r from-[#014D4E] to-[#0F766E] text-white rounded-lg shadow-xl p-8 text-center">
+        <div className="bg-[#063d3b] text-white rounded-lg shadow-sm p-8 text-center">
           <p className="text-xl font-semibold">
             ✅ By booking a GoAventra domestic or international
             trip, you agree to this Cancellation Policy.
@@ -368,8 +358,8 @@ export function CancellationPolicyPage() {
         </div>
 
         {/* Contact Section */}
-        <div className="mt-12 bg-gray-50 rounded-lg p-8 text-center">
-          <h3 className="text-2xl font-bold text-[#014D4E] mb-4">
+        <div className="mt-12 bg-[#f3f1ea] rounded-lg p-8 text-center">
+          <h3 className="text-2xl font-bold text-forest mb-4">
             Have Questions?
           </h3>
           <p className="text-gray-700 mb-6">
@@ -381,7 +371,7 @@ export function CancellationPolicyPage() {
               href="https://wa.me/917819812625"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-[#25D366] text-white px-6 py-3 rounded-lg hover:bg-[#128C7E] transition-colors font-semibold"
+              className="bg-whatsapp text-white px-6 py-3 rounded-lg hover:bg-whatsapp-dark transition-colors font-semibold"
             >
               WhatsApp Us
             </a>
@@ -389,13 +379,14 @@ export function CancellationPolicyPage() {
               href="https://wa.me/917819812625"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-[#FF6B35] text-white px-6 py-3 rounded-lg hover:bg-[#E55A25] transition-colors font-semibold"
+              className="bg-whatsapp text-white px-6 py-3 rounded-lg hover:bg-whatsapp-dark transition-colors font-semibold"
             >
               Inquiry on WhatsApp
             </a>
           </div>
         </div>
+        </article>
       </div>
-    </div>
+    </ExplorerPage>
   );
 }
