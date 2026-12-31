@@ -1,13 +1,16 @@
+import { ExplorerPage } from "../components/ExplorerPage";
 import { useState, useEffect, FormEvent } from "react";
 import { motion } from "motion/react";
 import {
   Phone,
+  Mail,
   MapPin,
   Clock,
   Send,
   MessageCircle,
-  Loader2,
 } from "lucide-react";
+import { HandoffNotice } from "../components/HandoffNotice";
+import { NAME_PATTERN, PHONE_HINT, PHONE_PATTERN, inquiryMessage, useHandoff } from "../lib/inquiry";
 import {
   Accordion,
   AccordionItem,
@@ -49,14 +52,10 @@ export function ContactPage() {
     subject: "",
     message: "",
   });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<
-    "idle" | "success" | "error"
-  >("idle");
+  const { sentUrl, send, reset } = useHandoff();
 
   // Inject FAQPage JSON-LD structured data for SEO
   useEffect(() => {
-    document.title = "Contact Us | GoAventra";
 
     const faqSchema = {
       "@context": "https://schema.org",
@@ -83,31 +82,16 @@ export function ContactPage() {
     };
   }, []);
 
-  const handleSubmit = async (e: FormEvent) => {
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    setSubmitStatus("idle");
-
-    try {
-      const message = `*New Inquiry from GoAventra Website*\n\n*Name:* ${formData.name}\n*Email:* ${formData.email || "Not Provided"}\n*Phone:* ${formData.phone}\n*Subject:* ${formData.subject}\n*Message:* ${formData.message}`;
-      const whatsappUrl = `https://wa.me/917819812625?text=${encodeURIComponent(message)}`;
-      
-      window.open(whatsappUrl, "_blank");
-
-      setSubmitStatus("success");
-      setFormData({
-        name: "",
-        email: "",
-        phone: "",
-        subject: "",
-        message: "",
-      });
-    } catch (error) {
-      console.error("Failed to redirect to WhatsApp:", error);
-      setSubmitStatus("error");
-    } finally {
-      setIsSubmitting(false);
-    }
+    // The fields stay filled so nothing is lost if WhatsApp did not open.
+    send(inquiryMessage("New Inquiry from GoAventra Website", [
+      ["Name", formData.name],
+      ["Email", formData.email],
+      ["Phone", formData.phone],
+      ["Subject", formData.subject],
+      ["Message", formData.message],
+    ]));
   };
 
   const handleChange = (
@@ -119,28 +103,12 @@ export function ContactPage() {
       ...formData,
       [e.target.name]: e.target.value,
     });
+    reset();
   };
 
   return (
-    <div className="bg-gray-50">
-      {/* Header */}
-      <section className="relative py-20 bg-gradient-to-r from-[#014D4E] to-[#0F766E] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center"
-          >
-            <h1 className="text-5xl md:text-6xl mb-4">
-              Contact Us
-            </h1>
-            <p className="text-xl text-gray-200">
-              We're here to help plan your perfect journey
-            </p>
-          </motion.div>
-        </div>
-      </section>
+    <ExplorerPage variant="contact" photo="badrinath" label="Travel support"
+      title="Get in" accent="touch" intro="Ask us about an itinerary, a departure or an existing booking.">
 
       {/* Contact Information & Form */}
       <section className="py-16 md:py-24">
@@ -149,34 +117,34 @@ export function ContactPage() {
             {/* Contact Information */}
             <div className="lg:col-span-1 space-y-6">
               <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-                className="bg-white rounded-2xl p-6 shadow-lg"
+                transition={{ duration: 0.42 }}
+                className="bg-white rounded-2xl p-6 shadow-sm"
               >
-                <h2 className="text-2xl text-[#014D4E] mb-6">
-                  Get in Touch
+                <h2 className="text-2xl text-forest mb-6">
+                  Contact details
                 </h2>
 
                 <div className="space-y-6">
                   <div className="flex items-start">
-                    <div className="flex-shrink-0 w-12 h-12 bg-[#FF6B35]/10 rounded-full flex items-center justify-center">
-                      <Phone className="w-6 h-6 text-[#FF6B35]" />
+                    <div className="flex-shrink-0 w-12 h-12 bg-cta/15 rounded-full flex items-center justify-center">
+                      <Phone className="w-6 h-6 text-ember" />
                     </div>
                     <div className="ml-4">
-                      <h3 className="text-[#014D4E] mb-1">
+                      <h3 className="text-forest mb-1">
                         Phone
                       </h3>
                       <a
                         href="tel:+917457042625"
-                        className="text-gray-700 hover:text-[#FF6B35] transition-colors block"
+                        className="text-gray-700 hover:text-ember transition-colors block"
                       >
                         +91 7457042625
                       </a>
                       <a
                         href="tel:+917819812625"
-                        className="text-gray-700 hover:text-[#FF6B35] transition-colors block"
+                        className="text-gray-700 hover:text-ember transition-colors block"
                       >
                         +91 7819812625
                       </a>
@@ -187,18 +155,18 @@ export function ContactPage() {
                   </div>
 
                   <div className="flex items-start">
-                    <div className="flex-shrink-0 w-12 h-12 bg-[#FF6B35]/10 rounded-full flex items-center justify-center">
-                      <MessageCircle className="w-6 h-6 text-[#FF6B35]" />
+                    <div className="flex-shrink-0 w-12 h-12 bg-cta/15 rounded-full flex items-center justify-center">
+                      <MessageCircle className="w-6 h-6 text-ember" />
                     </div>
                     <div className="ml-4">
-                      <h3 className="text-[#014D4E] mb-1">
+                      <h3 className="text-forest mb-1">
                         WhatsApp
                       </h3>
                       <a
                         href="https://wa.me/917819812625"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-gray-700 hover:text-[#FF6B35] transition-colors"
+                        className="text-gray-700 hover:text-ember transition-colors"
                       >
                         +91 7819812625
                       </a>
@@ -209,11 +177,28 @@ export function ContactPage() {
                   </div>
 
                   <div className="flex items-start">
-                    <div className="flex-shrink-0 w-12 h-12 bg-[#FF6B35]/10 rounded-full flex items-center justify-center">
-                      <MapPin className="w-6 h-6 text-[#FF6B35]" />
+                    <div className="flex-shrink-0 w-12 h-12 bg-cta/15 rounded-full flex items-center justify-center">
+                      <Mail className="w-6 h-6 text-ember" />
                     </div>
                     <div className="ml-4">
-                      <h3 className="text-[#014D4E] mb-1">
+                      <h3 className="text-forest mb-1">
+                        Email
+                      </h3>
+                      <a
+                        href="mailto:booking@goaventra.com"
+                        className="text-gray-700 hover:text-ember transition-colors break-all"
+                      >
+                        booking@goaventra.com
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start">
+                    <div className="flex-shrink-0 w-12 h-12 bg-cta/15 rounded-full flex items-center justify-center">
+                      <MapPin className="w-6 h-6 text-ember" />
+                    </div>
+                    <div className="ml-4">
+                      <h3 className="text-forest mb-1">
                         Location
                       </h3>
                       <div className="mb-2">
@@ -232,11 +217,11 @@ export function ContactPage() {
                   </div>
 
                   <div className="flex items-start">
-                    <div className="flex-shrink-0 w-12 h-12 bg-[#FF6B35]/10 rounded-full flex items-center justify-center">
-                      <Clock className="w-6 h-6 text-[#FF6B35]" />
+                    <div className="flex-shrink-0 w-12 h-12 bg-cta/15 rounded-full flex items-center justify-center">
+                      <Clock className="w-6 h-6 text-ember" />
                     </div>
                     <div className="ml-4">
-                      <h3 className="text-[#014D4E] mb-1">
+                      <h3 className="text-forest mb-1">
                         Business Hours
                       </h3>
                       <p className="text-gray-700">
@@ -255,11 +240,11 @@ export function ContactPage() {
 
               {/* WhatsApp Quick Contact */}
               <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                className="bg-gradient-to-br from-[#25D366] to-[#20BA5A] rounded-2xl p-6 text-white shadow-lg"
+                transition={{ duration: 0.42, delay: 0.2 }}
+                className="bg-[#12605e] rounded-2xl p-6 text-white shadow-sm"
               >
                 <svg
                   className="w-12 h-12 mb-4"
@@ -277,7 +262,7 @@ export function ContactPage() {
                   href="https://wa.me/917819812625"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block w-full bg-white text-[#25D366] py-3 rounded-lg text-center hover:bg-gray-100 transition-colors"
+                  className="block w-full bg-white text-[#0f6b33] font-semibold py-3 rounded-lg text-center hover:bg-gray-100 transition-colors"
                 >
                   Chat on WhatsApp
                 </a>
@@ -287,13 +272,13 @@ export function ContactPage() {
             {/* Contact Form */}
             <div className="lg:col-span-2">
               <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-                className="bg-white rounded-2xl p-8 shadow-lg"
+                transition={{ duration: 0.42 }}
+                className="bg-white rounded-2xl p-8 shadow-sm"
               >
-                <h2 className="text-3xl text-[#014D4E] mb-2">
+                <h2 className="text-3xl text-forest mb-2">
                   Send Us a Message
                 </h2>
                 <p className="text-gray-600 mb-8">
@@ -316,11 +301,13 @@ export function ContactPage() {
                       <input
                         type="text"
                         id="name"
+                        autoComplete="name"
+                        pattern={NAME_PATTERN}
                         name="name"
                         required
                         value={formData.name}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#FF6B35] focus:border-transparent outline-none transition"
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sea focus:border-transparent outline-none transition"
                         placeholder="John Doe"
                       />
                     </div>
@@ -335,10 +322,11 @@ export function ContactPage() {
                       <input
                         type="email"
                         id="email"
+                        autoComplete="email"
                         name="email"
                         value={formData.email}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#FF6B35] focus:border-transparent outline-none transition"
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sea focus:border-transparent outline-none transition"
                         placeholder="john@example.com (Optional)"
                       />
                     </div>
@@ -355,11 +343,15 @@ export function ContactPage() {
                       <input
                         type="tel"
                         id="phone"
+                        inputMode="tel"
+                        autoComplete="tel"
+                        pattern={PHONE_PATTERN}
+                        title={PHONE_HINT}
                         name="phone"
                         required
                         value={formData.phone}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#FF6B35] focus:border-transparent outline-none transition"
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sea focus:border-transparent outline-none transition"
                         placeholder="+91 98765 43210"
                       />
                     </div>
@@ -377,7 +369,7 @@ export function ContactPage() {
                         required
                         value={formData.subject}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#FF6B35] focus:border-transparent outline-none transition"
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sea focus:border-transparent outline-none transition"
                       >
                         <option value="">
                           Select a subject
@@ -415,42 +407,19 @@ export function ContactPage() {
                       value={formData.message}
                       onChange={handleChange}
                       rows={6}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#FF6B35] focus:border-transparent outline-none transition resize-none"
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sea focus:border-transparent outline-none transition resize-none"
                       placeholder="Tell us about your travel plans, dates, number of people, and any specific requirements..."
                     />
                   </div>
 
-                  {/* Status Messages */}
-                  {submitStatus === "success" && (
-                    <div className="p-4 bg-green-50 border border-green-200 rounded-lg text-green-800">
-                      ✓ Message sent successfully! We'll get
-                      back to you within 24 hours.
-                    </div>
-                  )}
-
-                  {submitStatus === "error" && (
-                    <div className="p-4 bg-red-50 border border-red-200 rounded-lg text-red-800">
-                      ✗ Failed to send message. Please try again
-                      or contact us via phone/WhatsApp.
-                    </div>
-                  )}
+                  {sentUrl && <HandoffNotice url={sentUrl} />}
 
                   <button
                     type="submit"
-                    disabled={isSubmitting}
-                    className="w-full bg-[#FF6B35] text-white h-16 rounded-full hover:bg-[#ff5722] transition-colors flex items-center justify-center text-lg group disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="w-full bg-cta text-ink h-16 rounded-full hover:bg-cta-hover transition-colors flex items-center justify-center text-lg group disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    {isSubmitting ? (
-                      <>
-                        <Loader2 className="w-5 h-5 animate-spin mr-2" />
-                        Sending Message...
-                      </>
-                    ) : (
-                      <>
-                        Send Message
-                        <Send className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                      </>
-                    )}
+                    Continue to WhatsApp
+                    <Send className="ml-2 w-5 h-5" />
                   </button>
 
                   <p className="text-sm text-gray-500 text-center">
@@ -469,27 +438,27 @@ export function ContactPage() {
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.42 }}
             className="text-center mb-8"
           >
             <div className="mb-12 p-6 bg-blue-50 rounded-2xl border border-blue-100 inline-block">
-              <p className="text-[#014D4E] text-lg font-medium">
+              <p className="text-forest text-lg font-medium">
                 For business inquiries, message us on WhatsApp:{" "}
                 <a
                   href="https://wa.me/917819812625"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#FF6B35] hover:underline ml-1"
+                  className="text-ember underline ml-1"
                 >
                   +91 7819812625
                 </a>
               </p>
             </div>
             
-            <h2 className="text-3xl md:text-4xl text-[#014D4E] mb-4">
+            <h2 className="text-3xl md:text-4xl text-forest mb-4">
               Find Us
             </h2>
             <p className="text-xl text-gray-600">
@@ -498,11 +467,11 @@ export function ContactPage() {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="rounded-2xl overflow-hidden shadow-lg border border-gray-200"
+            transition={{ duration: 0.42, delay: 0.2 }}
+            className="rounded-2xl overflow-hidden shadow-sm border border-gray-200"
           >
             <div className="h-96">
               <iframe
@@ -519,7 +488,7 @@ export function ContactPage() {
                 href={googleMapsLocationUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-[#014D4E] hover:text-[#FF6B35] transition-colors"
+                className="inline-flex items-center gap-2 text-forest hover:text-ember transition-colors"
               >
                 <MapPin className="w-4 h-4" />
                 Open exact location in Google Maps
@@ -530,16 +499,16 @@ export function ContactPage() {
       </section>
 
       {/* FAQ Section */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-16 bg-[#f3f1ea]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.42 }}
             className="text-center mb-12"
           >
-            <h2 className="text-3xl md:text-4xl text-[#014D4E] mb-4">
+            <h2 className="text-3xl md:text-4xl text-forest mb-4">
               Frequently Asked Questions
             </h2>
             <p className="text-xl text-gray-600">
@@ -548,10 +517,10 @@ export function ContactPage() {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.42 }}
           >
             <Accordion
               type="single"
@@ -564,7 +533,7 @@ export function ContactPage() {
                   value={`faq-${index}`}
                   className="bg-white rounded-xl shadow-md border-none px-6"
                 >
-                  <AccordionTrigger className="text-lg text-[#014D4E] font-semibold hover:no-underline py-5">
+                  <AccordionTrigger className="text-lg text-forest font-semibold hover:no-underline py-5">
                     {faq.question}
                   </AccordionTrigger>
                   <AccordionContent className="text-gray-600 text-base">
@@ -576,7 +545,6 @@ export function ContactPage() {
           </motion.div>
         </div>
       </section>
-    </div>
+    </ExplorerPage>
   );
 }
-

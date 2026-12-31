@@ -1,0 +1,41 @@
+.why { padding: clamp(52px, 7vw, 96px) 0; background: #fff }
+.why .wrap { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: clamp(28px, 6vw, 96px) }
+.why ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; margin: 0; padding: 0; list-style: none }
+.why li { padding: 24px 0; border-top: 1px solid #dfe2da }
+.why li svg { color: #c25024 }
+.why h3 { font: 400 23px/1.25 Georgia, serif; margin: 14px 0 6px }
+.why li p { color: #566966; font-size: 15px; line-height: 1.6 }
+
+.explorer .quote { margin-block: clamp(40px, 6vw, 72px); border-radius: 22px; background: #063d3b; color: #faf9f6; padding: clamp(26px, 4.5vw, 56px) }
+.quote-intro { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px }
+.quote-intro p:not(.kicker) { margin-top: 12px; color: #c9ded8; max-width: 520px; line-height: 1.6 }
+.quote-toggle, .quote-send, .closing a {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  min-height: 50px; padding: 0 28px; border-radius: 99px; font-weight: 600; cursor: pointer;
+}
+.quote-toggle, .quote-send, .closing .closing-primary { background: #ff895b; color: #152e2d }
+.quote-toggle:hover, .quote-send:hover, .closing .closing-primary:hover { background: #ffa17d }
+.quote form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 30px; padding-top: 28px; border-top: 1px solid #ffffff30 }
+.quote label { font-size: 14px; font-weight: 600; min-width: 0 }
+.quote :is(input, textarea) {
+  display: block; width: 100%; min-height: 46px; margin-top: 7px; padding: 10px 13px; font-size: 16px; font-weight: 400;
+  border: 1px solid transparent; border-radius: 10px; background: #fff; color: #192d2b;
+}
+.quote :is(input, textarea, button):focus-visible { outline: 3px solid #f97345; outline-offset: 2px }
+.quote-wide { grid-column: 1 / -1 }
+.quote-send { grid-column: 1 / -1; justify-self: start }
+
+.closing { padding: clamp(56px, 8vw, 104px) 0; border-top: 1px solid #e3e3da; text-align: center }
+.closing .kicker { justify-content: center }
+.closing h2 + p { margin: 16px auto 30px; max-width: 520px; color: #566966; line-height: 1.6 }
+.closing h2 + p + div { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px }
+.closing a:not(.closing-primary) { border: 1px solid #063d3b59 }
+.closing a:not(.closing-primary) svg { color: #1c9a52 }
+.closing a:not(.closing-primary):hover { background: #e8efea }
+
+@media (max-width: 850px) { .why .wrap { grid-template-columns: minmax(0, 1fr) } }
+@media (max-width: 560px) {
+  .why ul, .quote form { grid-template-columns: minmax(0, 1fr) }
+  .quote-toggle, .quote-send, .closing a { width: 100% }
+  .quote-send { justify-self: stretch }
+}

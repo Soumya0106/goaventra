@@ -1,9 +1,7 @@
-﻿import kedarnathImage from "../photos/kedarnath.png";
-import chardhamImage from "../photos/chardham.png";
-import badrinathImage from "../photos/badrinath.png";
-import kedarnathandbadrinathImage from "../photos/kedarnathandbadrinath.png";
-import kashmirImage from "../photos/kashmir.png";
-import gangotriYamnotriImage from "../photos/gangoti and yamnotri.png";
+﻿import { kedarnath as kedarnathImage } from "../lib/images";
+import { chardham as chardhamImage, badrinath as badrinathImage, kedarnathBadrinath as kedarnathandbadrinathImage, kashmir as kashmirImage, gangotriYamunotri as gangotriYamnotriImage } from "../lib/images";
+
+import { brochureDomestic, brochureInternational, brochureSpiritual } from "./brochure2027";
 
 export const internationalPackages = [
   {
@@ -81,56 +79,7 @@ export const internationalPackages = [
     featured: false,
     description: 'Luxury destinations & desert adventures',
   },
-  {
-    id: 11,
-    title: 'Andaman Island Escape - International',
-    location: 'Port Blair, Havelock Island',
-    duration: '3 Nights / 4 Days',
-    groupSize: '6-12 People',
-    price: 'Rs 32,999',
-    originalPrice: 'Rs 36,299',
-    pricePerPerson: {
-      1: 'Rs 32,999',
-      2: 'Rs 32,999',
-      3: 'Rs 32,999',
-      4: 'Rs 32,999',
-      5: 'Rs 32,999',
-      6: 'Rs 32,999',
-      7: 'Rs 32,999',
-      8: 'Rs 32,999',
-    } as Record<number, string>,
-    departure: 'Monthly Departures',
-    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.1.0&auto=format&fit=crop&w=2073&q=80',
-    inclusions: ['Meals', 'Transport', 'Stay', 'Sightseeing'],
-    category: 'International',
-    featured: false,
-    description: 'Beaches, cruise rides & island adventures',
-  },
-  {
-    id: 12,
-    title: 'Andaman and Nicobar Island - International',
-    location: 'Port Blair, Havelock, Neil Island',
-    duration: '4 Nights / 5 Days',
-    groupSize: '6-12 People',
-    price: 'Rs 38,999',
-    originalPrice: 'Rs 42,899',
-    pricePerPerson: {
-      1: 'Rs 38,999',
-      2: 'Rs 38,999',
-      3: 'Rs 38,999',
-      4: 'Rs 38,999',
-      5: 'Rs 38,999',
-      6: 'Rs 38,999',
-      7: 'Rs 38,999',
-      8: 'Rs 38,999',
-    } as Record<number, string>,
-    departure: 'Monthly Departures',
-    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.1.0&auto=format&fit=crop&w=2073&q=80',
-    inclusions: ['Meals', 'Transport', 'Stay', 'Sightseeing'],
-    category: 'International',
-    featured: false,
-    description: 'Port Blair, Havelock, Neil Island circuit',
-  },
+  ...brochureInternational,
 ];
 
 export const domesticPackages = [
@@ -139,17 +88,17 @@ export const domesticPackages = [
     title: 'CharDham Yatra - Advance Booking',
     location: 'Uttarakhand, India',
     duration: '9 Nights / 10 Days',
-    price: 'Rs 28,999',
-    originalPrice: 'Rs 31,899',
+    price: 'Rs 30,000',
+    originalPrice: '',
     pricePerPerson: {
-      1: 'Rs 28,999',
-      2: 'Rs 28,999',
-      3: 'Rs 28,999',
-      4: 'Rs 28,999',
-      5: 'Rs 28,999',
-      6: 'Rs 28,999',
-      7: 'Rs 28,999',
-      8: 'Rs 28,999',
+      1: 'Rs 30,000',
+      2: 'Rs 30,000',
+      3: 'Rs 30,000',
+      4: 'Rs 30,000',
+      5: 'Rs 30,000',
+      6: 'Rs 30,000',
+      7: 'Rs 30,000',
+      8: 'Rs 30,000',
     } as Record<number, string>,
     image: chardhamImage,
     inclusions: ['Meals', 'Transport', 'Stay', 'Sightseeing'],
@@ -310,7 +259,7 @@ export const domesticPackages = [
   },
   {
     id: 13,
-    title: 'Chardham Yatra by Helicopter (May-June 2026)',
+    title: 'Chardham Yatra by Helicopter',
     location: 'Yamunotri - Gangotri - Kedarnath - Badrinath',
     duration: '4 Nights / 5 Days',
     groupSize: 'On Request',
@@ -326,7 +275,7 @@ export const domesticPackages = [
       7: 'Rs 2,50,000',
       8: 'Rs 2,50,000',
     } as Record<number, string>,
-    departure: 'May-June 2026',
+    departure: 'Seasonal Departures',
     image: chardhamImage,
     inclusions: ['Helicopter', 'VIP Darshan', 'Stay', 'Meals'],
     category: 'Spiritual',
@@ -583,6 +532,58 @@ export const domesticPackages = [
     featured: false,
     description: 'Badrinath yatra package with Haridwar pickup and drop',
   },
+  {
+    id: 11,
+    title: 'Andaman Island Escape',
+    location: 'Port Blair, Havelock Island',
+    duration: '3 Nights / 4 Days',
+    groupSize: '6-12 People',
+    price: 'Rs 32,999',
+    originalPrice: 'Rs 36,299',
+    pricePerPerson: {
+      1: 'Rs 32,999',
+      2: 'Rs 32,999',
+      3: 'Rs 32,999',
+      4: 'Rs 32,999',
+      5: 'Rs 32,999',
+      6: 'Rs 32,999',
+      7: 'Rs 32,999',
+      8: 'Rs 32,999',
+    } as Record<number, string>,
+    departure: 'Monthly Departures',
+    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.1.0&auto=format&fit=crop&w=2073&q=80',
+    inclusions: ['Meals', 'Transport', 'Stay', 'Sightseeing'],
+    category: 'India Tours',
+    featured: false,
+    description: 'Beaches, cruise rides & island adventures',
+  },
+  {
+    id: 12,
+    title: 'Andaman and Nicobar Island',
+    location: 'Port Blair, Havelock, Neil Island',
+    duration: '4 Nights / 5 Days',
+    groupSize: '6-12 People',
+    price: 'Rs 38,999',
+    originalPrice: 'Rs 42,899',
+    pricePerPerson: {
+      1: 'Rs 38,999',
+      2: 'Rs 38,999',
+      3: 'Rs 38,999',
+      4: 'Rs 38,999',
+      5: 'Rs 38,999',
+      6: 'Rs 38,999',
+      7: 'Rs 38,999',
+      8: 'Rs 38,999',
+    } as Record<number, string>,
+    departure: 'Monthly Departures',
+    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.1.0&auto=format&fit=crop&w=2073&q=80',
+    inclusions: ['Meals', 'Transport', 'Stay', 'Sightseeing'],
+    category: 'India Tours',
+    featured: false,
+    description: 'Port Blair, Havelock, Neil Island circuit',
+  },
+  ...brochureSpiritual,
+  ...brochureDomestic,
 ];
 
 export const allPackages = [...domesticPackages, ...internationalPackages];

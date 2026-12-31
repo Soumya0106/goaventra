@@ -1,0 +1,42 @@
+.travel-rail + .travel-rail { margin-top: clamp(36px, 5vw, 68px) }
+.rail-heading, .rail-heading > div, .rail-heading a, .rail-heading button, .destination-tile span {
+  display: flex; align-items: center; gap: 8px;
+}
+.rail-heading { justify-content: space-between; flex-wrap: wrap; gap: 18px; margin-bottom: 18px }
+.rail-heading a { margin-right: 12px; font-size: 15px }
+.rail-heading button {
+  width:44px; height:44px; border-radius:50%; border:1px solid #cadad4;
+  justify-content:center; background:white; cursor:pointer;
+}
+.rail-heading button:hover { background:#063d3b; color:white }
+.rail-window { overflow:hidden; padding:8px 0 }
+.rail-track { display:flex; touch-action:pan-y pinch-zoom }
+.rail-track > * { flex:0 0 calc(33.333333% - 13.333333px); margin-right:20px; min-width:0 }
+.rail-track img { user-select:none; -webkit-user-drag:none }
+.rail-window :focus-visible { outline:3px solid #f97345; outline-offset:-4px }
+.destination-tile { position:relative; overflow:hidden; border-radius:18px; aspect-ratio:4/5; background:#063d3b }
+.rail-track > .destination-tile { flex-basis:calc(25% - 15px) }
+.destination-tile img { width:100%; height:100%; object-fit:cover }
+.destination-tile span {
+  position:absolute; inset:0; align-items:end; justify-content:space-between; padding:22px;
+  color:white; font:400 clamp(24px,2vw,32px)/1.08 Georgia,serif;
+  background:linear-gradient(transparent 35%,#032220e8);
+}
+.destination-tile svg { flex:none }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .destination-tile img { transition:transform .55s ease }
+  .destination-tile:hover img { transform:scale(1.045) }
+}
+@media(max-width:1023px) {
+  .rail-track > * { flex-basis:calc(50% - 10px) }
+  .rail-track > .destination-tile { flex-basis:calc(33.333333% - 13.333333px) }
+}
+@media(max-width:767px) {
+  .rail-heading > div { width:100% }
+  .rail-heading a { margin-right:auto }
+  .rail-track > * { flex-basis:100% }
+  .rail-track > .destination-tile { flex-basis:calc(50% - 10px) }
+}
+@media(max-width:540px) {
+  .rail-track > .destination-tile { flex-basis:100%; aspect-ratio:1.14 }
+}

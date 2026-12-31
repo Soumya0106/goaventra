@@ -47,16 +47,16 @@ video {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: #f3f1ea;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e3a8a;
+  background: #5f807b;
   border-radius: 5px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #ff6b35;
+  background: #063d3b;
 }
 
 /* Force react-slick wrappers to fill hero section height */

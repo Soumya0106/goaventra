@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { ExplorerPage } from "../components/ExplorerPage";
 import { motion } from 'motion/react';
 import { Award, Shield, Users, Heart, Target, Eye } from 'lucide-react';
 import { ImageWithFallback } from '../components/media/ImageWithFallback';
@@ -34,40 +34,21 @@ const stats = [
 ];
 
 export function AboutPage() {
-  useEffect(() => {
-    document.title = "About Us | GoAventra";
-  }, []);
-
   return (
-    <div className="bg-white">
-      {/* Hero Section */}
-      <section className="relative py-20 bg-gradient-to-r from-[#014D4E] to-[#0F766E] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center"
-          >
-            <h1 className="text-5xl md:text-6xl mb-4">About GoAventra</h1>
-            <p className="text-xl text-gray-200 max-w-3xl mx-auto">
-              Your trusted partner in creating unforgettable travel experiences across India and beyond
-            </p>
-          </motion.div>
-        </div>
-      </section>
+    <ExplorerPage variant="about" photo="lake" label="Behind the journeys"
+      title="About" accent="GoAventra" intro="How a small team of travellers got its start planning holidays and pilgrimages.">
 
       {/* Our Story */}
       <section className="py-16 md:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.42 }}
             >
-              <h2 className="text-4xl text-[#014D4E] mb-6">Our Story</h2>
+              <h2 className="text-4xl text-forest mb-6">Our Story</h2>
               <p className="text-gray-700 text-lg mb-4">
                 GoAventra was born from a passion for travel and a desire to make authentic experiences accessible
                 to everyone. What started as a small team of travel enthusiasts has grown into a trusted travel
@@ -85,11 +66,11 @@ export function AboutPage() {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="relative h-96 rounded-2xl overflow-hidden shadow-2xl"
+              transition={{ duration: 0.42 }}
+              className="relative h-96 rounded-2xl overflow-hidden shadow-sm"
             >
               <ImageWithFallback
                 src="https://images.unsplash.com/photo-1768410318398-fcd1dc09dfc8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxncm91cCUyMHRyYXZlbCUyMGFkdmVudHVyZSUyMHRvdXJ8ZW58MXx8fHwxNzcwNTc0MDA2fDA&ixlib=rb-4.1.0&q=80&w=1080"
@@ -102,16 +83,16 @@ export function AboutPage() {
       </section>
 
       {/* Stats Section */}
-      <section className="py-16 bg-gradient-to-r from-[#014D4E] to-[#0F766E]">
+      <section className="py-16 bg-[#063d3b]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {stats.map((stat, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
+                transition={{ duration: 0.42, delay: (index % 3) * 0.055 }}
                 className="text-center text-white"
               >
                 <div className="text-5xl md:text-6xl mb-2">{stat.number}</div>
@@ -123,20 +104,20 @@ export function AboutPage() {
       </section>
 
       {/* Mission & Vision */}
-      <section className="py-16 md:py-24 bg-gray-50">
+      <section className="py-16 md:py-24 bg-[#f3f1ea]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="bg-white rounded-2xl p-8 shadow-lg"
+              transition={{ duration: 0.42 }}
+              className="bg-white rounded-2xl p-8 shadow-sm"
             >
-              <div className="inline-flex items-center justify-center w-16 h-16 bg-[#FF6B35]/10 rounded-full mb-6">
-                <Target className="w-8 h-8 text-[#FF6B35]" />
+              <div className="inline-flex items-center justify-center w-16 h-16 bg-cta/15 rounded-full mb-6">
+                <Target className="w-8 h-8 text-ember" />
               </div>
-              <h2 className="text-3xl text-[#014D4E] mb-4">Our Mission</h2>
+              <h2 className="text-3xl text-forest mb-4">Our Mission</h2>
               <p className="text-gray-700 text-lg">
                 To provide exceptional travel experiences that inspire, educate, and create lasting memories. We
                 strive to make every journey affordable, comfortable, and meaningful while maintaining the highest
@@ -145,16 +126,16 @@ export function AboutPage() {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="bg-white rounded-2xl p-8 shadow-lg"
+              transition={{ duration: 0.42, delay: 0.2 }}
+              className="bg-white rounded-2xl p-8 shadow-sm"
             >
-              <div className="inline-flex items-center justify-center w-16 h-16 bg-[#FF6B35]/10 rounded-full mb-6">
-                <Eye className="w-8 h-8 text-[#FF6B35]" />
+              <div className="inline-flex items-center justify-center w-16 h-16 bg-cta/15 rounded-full mb-6">
+                <Eye className="w-8 h-8 text-ember" />
               </div>
-              <h2 className="text-3xl text-[#014D4E] mb-4">Our Vision</h2>
+              <h2 className="text-3xl text-forest mb-4">Our Vision</h2>
               <p className="text-gray-700 text-lg">
                 To become India's most trusted travel company, known for our integrity, quality service, and
                 customer-centric approach. We envision a world where everyone has the opportunity to explore,
@@ -169,13 +150,13 @@ export function AboutPage() {
       <section className="pt-6 pb-16 md:pt-8 md:pb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.42 }}
             className="text-center mb-12"
           >
-            <h2 className="text-4xl md:text-5xl text-[#014D4E] mb-4">Our Core Values</h2>
+            <h2 className="text-4xl md:text-5xl text-forest mb-4">Our Core Values</h2>
             <p className="text-xl text-gray-600">The principles that guide everything we do</p>
           </motion.div>
 
@@ -183,16 +164,16 @@ export function AboutPage() {
             {values.map((value, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="text-center p-6 rounded-xl bg-gray-50 hover:bg-white hover:shadow-lg transition-all"
+                transition={{ duration: 0.42, delay: (index % 3) * 0.055 }}
+                className="text-center p-6 rounded-xl bg-[#f3f1ea] hover:bg-white hover:shadow-sm transition-all"
               >
-                <div className="inline-flex items-center justify-center w-16 h-16 bg-[#FF6B35]/10 rounded-full mb-4">
-                  <value.icon className="w-8 h-8 text-[#FF6B35]" />
+                <div className="inline-flex items-center justify-center w-16 h-16 bg-cta/15 rounded-full mb-4">
+                  <value.icon className="w-8 h-8 text-ember" />
                 </div>
-                <h3 className="text-xl text-[#014D4E] mb-2">{value.title}</h3>
+                <h3 className="text-xl text-forest mb-2">{value.title}</h3>
                 <p className="text-gray-600">{value.description}</p>
               </motion.div>
             ))}
@@ -201,14 +182,14 @@ export function AboutPage() {
       </section>
 
       {/* MSME Registered */}
-      <section className="pt-6 pb-16 md:pt-8 md:pb-20 bg-gray-50">
+      <section className="pt-6 pb-16 md:pt-8 md:pb-20 bg-[#f3f1ea]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="bg-gradient-to-r from-[#014D4E] to-[#0F766E] rounded-2xl p-8 md:p-12 text-white text-center"
+            transition={{ duration: 0.42 }}
+            className="bg-[#063d3b] rounded-2xl p-8 md:p-12 text-white text-center"
           >
             <div className="inline-flex items-center justify-center w-20 h-20 bg-white/10 backdrop-blur-sm rounded-full mb-6">
               <Award className="w-10 h-10 text-white" />
@@ -238,13 +219,13 @@ export function AboutPage() {
       <section className="pt-6 pb-16 md:pt-8 md:pb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.42 }}
             className="text-center mb-12"
           >
-            <h2 className="text-4xl md:text-5xl text-[#014D4E] mb-4">Why Choose GoAventra?</h2>
+            <h2 className="text-4xl md:text-5xl text-forest mb-4">Why Choose GoAventra?</h2>
             <p className="text-xl text-gray-600">Your journey, our commitment</p>
           </motion.div>
 
@@ -277,20 +258,19 @@ export function AboutPage() {
             ].map((feature, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="bg-gray-50 rounded-xl p-6 hover:bg-white hover:shadow-lg transition-all"
+                transition={{ duration: 0.42, delay: (index % 3) * 0.055 }}
+                className="bg-[#f3f1ea] rounded-xl p-6 hover:bg-white hover:shadow-sm transition-all"
               >
-                <h3 className="text-xl text-[#014D4E] mb-2">{feature.title}</h3>
+                <h3 className="text-xl text-forest mb-2">{feature.title}</h3>
                 <p className="text-gray-600">{feature.description}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
-    </div>
+    </ExplorerPage>
   );
 }
-

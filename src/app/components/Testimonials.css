@@ -1,0 +1,38 @@
+.voices { padding: clamp(52px, 7vw, 96px) 0; background: #f3f1ea; border-block: 1px solid #e6e4da }
+.voices-head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 20px; margin-bottom: 32px }
+.voices-controls { display: flex; gap: 10px }
+.voices-controls button {
+  display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
+  border: 1px solid #063d3b40; cursor: pointer;
+}
+.voices-controls button:hover { background: #063d3b; color: #fff }
+.voices-track {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 100%; gap: 20px;
+  margin: 0; padding: 4px; list-style: none; position: relative;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 4px;
+  overscroll-behavior-x: contain; scrollbar-width: none;
+}
+.voices-track::-webkit-scrollbar { display: none }
+.voices-track li { scroll-snap-align: start; min-width: 0; display: flex }
+.voices figure {
+  position: relative; display: flex; flex-direction: column; width: 100%; margin: 0;
+  padding: 30px 28px 24px; background: #fff; border: 1px solid #e3e3da; border-radius: 18px;
+}
+.voices-mark { position: absolute; top: 8px; right: 22px; font: 70px/1 Georgia, serif; color: #f9734540 }
+.voices-stars { display: flex; gap: 3px; color: #e0602f }
+.voices-stars svg { fill: currentColor }
+.voices blockquote { flex: 1; margin: 18px 0 24px; font: 400 18px/1.65 Georgia, serif; color: #1f3a37 }
+.voices figcaption { display: flex; align-items: center; gap: 13px; border-top: 1px solid #e9e8e0; padding-top: 18px }
+.voices figcaption > span { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%; background: #063d3b; color: #faf9f6; font-size: 13px; font-weight: 600 }
+.voices figcaption strong { display: block; font-size: 15px }
+.voices figcaption small { display: block; font-size: 13px; color: #566966 }
+.voices-dots { display: flex; justify-content: center; margin-top: 16px }
+.voices-dots button { display: grid; place-items: center; width: 34px; height: 34px; cursor: pointer }
+.voices-dots button::before { content: ""; width: 8px; height: 8px; border-radius: 8px; background: #063d3b45 }
+.voices-dots button[aria-current]::before { width: 24px; background: #063d3b }
+.voices button:focus-visible { outline: 2px solid #ed774d; outline-offset: 2px }
+@media (min-width: 768px) { .voices-track { grid-auto-columns: calc((100% - 20px) / 2) } }
+@media (min-width: 1024px) { .voices-track { grid-auto-columns: calc((100% - 40px) / 3) } }
+@media (prefers-reduced-motion: no-preference) {
+  .voices-controls button, .voices-dots button::before { transition: background-color .2s, color .2s, width .25s ease-out }
+}

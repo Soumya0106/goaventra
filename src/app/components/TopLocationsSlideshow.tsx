@@ -91,7 +91,7 @@ function NextArrow(props: any) {
     <button
       type="button"
       onClick={onClick}
-      className="absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-white/90 hover:bg-white text-[#014D4E] p-3 rounded-full shadow-lg transition-all hover:scale-110 hidden md:flex items-center justify-center"
+      className="absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-white/90 hover:bg-white text-forest p-3 rounded-full shadow-lg transition-all hover:scale-110 hidden md:flex items-center justify-center"
       aria-label="Next slide"
     >
       <ChevronRight className="w-6 h-6" />
@@ -105,7 +105,7 @@ function PrevArrow(props: any) {
     <button
       type="button"
       onClick={onClick}
-      className="absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-white/90 hover:bg-white text-[#014D4E] p-3 rounded-full shadow-lg transition-all hover:scale-110 hidden md:flex items-center justify-center"
+      className="absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-white/90 hover:bg-white text-forest p-3 rounded-full shadow-lg transition-all hover:scale-110 hidden md:flex items-center justify-center"
       aria-label="Previous slide"
     >
       <ChevronLeft className="w-6 h-6" />
@@ -127,9 +127,9 @@ function TopPackageCard({ pkg }: { pkg: TopPackage }) {
           <h4 className="text-2xl font-semibold text-white mb-2 drop-shadow-md">
             {pkg.name}
           </h4>
-          <div className="h-1 w-12 bg-[#FF6B35] mb-4 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
+          <div className="h-1 w-12 bg-cta mb-4 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
           <span
-            className="px-6 py-2 bg-white text-[#014D4E] rounded-full text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-4 group-hover:translate-y-0"
+            className="px-6 py-2 bg-white text-forest rounded-full text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-4 group-hover:translate-y-0"
           >
             Explore Now
           </span>
@@ -189,10 +189,10 @@ export function TopLocationsSlideshow() {
             viewport={{ once: true }}
             className="text-center mb-12"
           >
-            <h2 className="text-3xl md:text-4xl text-[#014D4E] font-semibold mb-4">
+            <h2 className="text-3xl md:text-4xl text-forest font-semibold mb-4">
               Our Top 3 Packages
             </h2>
-            <div className="w-20 h-1 bg-[#FF6B35] mx-auto" />
+            <div className="w-20 h-1 bg-cta mx-auto" />
           </motion.div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -208,10 +208,10 @@ export function TopLocationsSlideshow() {
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <p className="text-[#FF6B35] font-medium tracking-wider uppercase text-sm mb-2">
+          <p className="text-ember font-medium tracking-wider uppercase text-sm mb-2">
             GoAventra Favorites
           </p>
-          <h2 className="text-3xl md:text-4xl text-[#014D4E] font-semibold mb-4">
+          <h2 className="text-3xl md:text-4xl text-forest font-semibold mb-4">
             Most Loved Travel Destinations
           </h2>
           <p className="text-gray-600 max-w-2xl mx-auto">

@@ -1,9 +1,13 @@
-import { useEffect } from 'react';
+import { kashmir } from "../lib/images";
+import { ExplorerPage } from "../components/ExplorerPage";
+import { useEffect, useRef, useState } from 'react';
+import { Lightbox } from '../components/Lightbox';
 import { motion } from 'motion/react';
-import { Instagram, ExternalLink, ArrowRight } from 'lucide-react';
+import { Instagram, ExternalLink, ArrowRight, Play } from 'lucide-react';
 import { ImageWithFallback } from '../components/media/ImageWithFallback';
 
 const galleryImages = [
+  { url: kashmir, caption: 'Houseboats on the lake', location: 'Kashmir' },
   {
     url: 'https://images.unsplash.com/photo-1653675838191-2f17f0cdf278?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjaGFyZGhhbSUyMHRlbXBsZSUyMHNwaXJpdHVhbCUyMGluZGlhfGVufDF8fHx8MTc3MDU3NDAwNHww&ixlib=rb-4.1.0&q=80&w=1080',
     caption: 'Chardham - Sacred Journey',
@@ -46,9 +50,26 @@ const galleryImages = [
   },
 ];
 
+const reels = [
+  { url: 'https://www.instagram.com/reel/DUlo9rZEy04/', label: 'Watch our first reel' },
+  { url: 'https://www.instagram.com/reel/DUil_9xEiLQ/', label: 'Watch our second reel' },
+];
+
 export function GalleryPage() {
+  const [active, setActive] = useState<number | null>(null);
+  const opener = useRef<HTMLElement | null>(null);
+
+  // Instagram sets its own cookies, so nothing is loaded from it until the visitor asks.
+  const [showPosts, setShowPosts] = useState(false);
+  const posts = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
-    document.title = "Gallery | GoAventra";
+    if (!showPosts) return;
+
+    // Instagram's iframes arrive without a title, which screen readers need.
+    const observer = new MutationObserver(() =>
+      posts.current?.querySelectorAll("iframe:not([title])").forEach((frame) => frame.setAttribute("title", "Instagram post by GoAventra")));
+    if (posts.current) observer.observe(posts.current, { childList: true, subtree: true });
 
     const scriptId = "instagram-embed-script";
     const processEmbeds = () => {
@@ -76,44 +97,69 @@ export function GalleryPage() {
     const timeout = window.setTimeout(processEmbeds, 500);
 
     return () => {
+      observer.disconnect();
       window.clearTimeout(timeout);
       existingScript?.removeEventListener("load", processEmbeds);
     };
-  }, []);
+  }, [showPosts]);
 
   return (
-    <div className="bg-gray-50">
-      {/* Header */}
-      <section className="relative py-20 bg-gradient-to-r from-[#014D4E] to-[#0F766E] text-white">
+    <ExplorerPage variant="gallery" photo="temple" label="Photo journal"
+      title="Travel" accent="gallery" intro="A collection of mountain trails, temple visits and journeys overseas.">
+
+      {/* Photo Gallery Grid */}
+      <section className="py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center"
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.42 }}
+            className="mb-7"
           >
-            <h1 className="text-5xl md:text-6xl mb-4">Gallery</h1>
-            <p className="text-xl text-gray-200">
-              Explore the beauty and adventure of our travel destinations
-            </p>
+            <p className="kicker">Through the lens</p>
+            <h2>Places we travel to</h2>
           </motion.div>
+
+          <div className="photo-grid">
+            {galleryImages.map((image, index) => (
+              <button
+                key={image.url}
+                type="button"
+                aria-haspopup="dialog"
+                onClick={(event) => {
+                  opener.current = event.currentTarget;
+                  setActive(index);
+                }}
+              >
+                <ImageWithFallback src={image.url} alt="" />
+                <span className="tile-label">
+                  <span className="sr-only">View photo: </span>
+                  <strong>{image.caption}</strong>{" "}
+                  <small>{image.location}</small>
+                </span>
+              </button>
+            ))}
+          </div>
         </div>
       </section>
+
+      <Lightbox photos={galleryImages} index={active} onIndexChange={setActive} onClose={() => setActive(null)} returnFocus={opener} />
 
       {/* Instagram Section */}
       <section className="py-12 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.42 }}
             className="text-center mb-8"
           >
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full mb-4">
+            <div className="inline-flex items-center justify-center w-16 h-16 bg-[#063d3b] rounded-full mb-4">
               <Instagram className="w-8 h-8 text-white" />
             </div>
-            <h2 className="text-3xl md:text-4xl text-[#014D4E] mb-2">Follow Us on Instagram</h2>
+            <h2 className="text-3xl md:text-4xl text-forest mb-2">Follow Us on Instagram</h2>
             <p className="text-gray-600 mb-6">
               Stay updated with our latest trips and travel inspiration
             </p>
@@ -121,7 +167,7 @@ export function GalleryPage() {
               href="https://instagram.com/goaventra"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-3 rounded-full hover:from-purple-600 hover:to-pink-600 transition-all"
+              className="inline-flex items-center bg-[#063d3b] text-white px-6 py-3 rounded-full hover:bg-sea transition-colors"
             >
               <Instagram className="w-5 h-5 mr-2" />
               @goaventra
@@ -131,183 +177,147 @@ export function GalleryPage() {
         </div>
       </section>
 
-      {/* Photo Gallery Grid */}
-      <section className="py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-12"
-          >
-            <h2 className="text-3xl md:text-4xl text-[#014D4E] mb-4">Recent Adventures</h2>
-            <p className="text-xl text-gray-600">Memories captured on our journeys</p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-            {galleryImages.map((image, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.05 }}
-                className="group relative aspect-square overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition-all cursor-pointer"
-              >
-                <ImageWithFallback
-                  src={image.url}
-                  alt={image.caption}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <div className="absolute bottom-0 left-0 right-0 p-4 text-white">
-                    <h3 className="text-lg mb-1">{image.caption}</h3>
-                    <p className="text-sm text-gray-300">{image.location}</p>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Instagram Embed */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.42 }}
             className="text-center"
           >
-            <h2 className="text-3xl md:text-4xl text-[#014D4E] mb-8">Latest Instagram Posts</h2>
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-lg">
-                <blockquote
-                  className="instagram-media"
-                  data-instgrm-captioned
-                  data-instgrm-permalink="https://www.instagram.com/p/DVywjw1IFsI/"
-                  data-instgrm-version="14"
-                  style={{
-                    background: "#FFF",
-                    border: 0,
-                    margin: "0 auto",
-                    maxWidth: 540,
-                    minWidth: 326,
-                    width: "100%",
-                  }}
-                >
-                  <a
-                    href="https://www.instagram.com/p/DVywjw1IFsI/"
-                    target="_blank"
-                    rel="noopener noreferrer"
+            <h2 className="text-3xl md:text-4xl text-forest mb-8">Latest Instagram Posts</h2>
+            {showPosts ? (
+              <div ref={posts} className="grid grid-cols-1 xl:grid-cols-3 gap-6">
+                <div className="relative min-w-0 overflow-x-auto rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
+                  <blockquote
+                    className="instagram-media"
+                    data-instgrm-captioned
+                    data-instgrm-permalink="https://www.instagram.com/p/DVywjw1IFsI/"
+                    data-instgrm-version="14"
+                    style={{
+                      background: "#FFF",
+                      border: 0,
+                      margin: "0 auto",
+                      maxWidth: 540,
+                      minWidth: 0,
+                      width: "100%",
+                    }}
                   >
-                    View this post on Instagram
-                  </a>
-                </blockquote>
-              </div>
+                    <a
+                      href="https://www.instagram.com/p/DVywjw1IFsI/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      View this post on Instagram
+                    </a>
+                  </blockquote>
+                </div>
 
-              <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-lg">
-                <blockquote
-                  className="instagram-media"
-                  data-instgrm-captioned
-                  data-instgrm-permalink="https://www.instagram.com/reel/DUlo9rZEy04/"
-                  data-instgrm-version="14"
-                  style={{
-                    background: "#FFF",
-                    border: 0,
-                    margin: "0 auto",
-                    maxWidth: 540,
-                    minWidth: 326,
-                    width: "100%",
-                  }}
-                >
-                  <a
-                    href="https://www.instagram.com/reel/DUlo9rZEy04/"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                <div className="relative min-w-0 overflow-x-auto rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
+                  <blockquote
+                    className="instagram-media"
+                    data-instgrm-captioned
+                    data-instgrm-permalink="https://www.instagram.com/reel/DUlo9rZEy04/"
+                    data-instgrm-version="14"
+                    style={{
+                      background: "#FFF",
+                      border: 0,
+                      margin: "0 auto",
+                      maxWidth: 540,
+                      minWidth: 0,
+                      width: "100%",
+                    }}
                   >
-                    View this reel on Instagram
-                  </a>
-                </blockquote>
-              </div>
+                    <a
+                      href="https://www.instagram.com/reel/DUlo9rZEy04/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      View this reel on Instagram
+                    </a>
+                  </blockquote>
+                </div>
 
-              <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-lg">
-                <blockquote
-                  className="instagram-media"
-                  data-instgrm-captioned
-                  data-instgrm-permalink="https://www.instagram.com/reel/DUil_9xEiLQ/"
-                  data-instgrm-version="14"
-                  style={{
-                    background: "#FFF",
-                    border: 0,
-                    margin: "0 auto",
-                    maxWidth: 540,
-                    minWidth: 326,
-                    width: "100%",
-                  }}
-                >
-                  <a
-                    href="https://www.instagram.com/reel/DUil_9xEiLQ/"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                <div className="relative min-w-0 overflow-x-auto rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
+                  <blockquote
+                    className="instagram-media"
+                    data-instgrm-captioned
+                    data-instgrm-permalink="https://www.instagram.com/reel/DUil_9xEiLQ/"
+                    data-instgrm-version="14"
+                    style={{
+                      background: "#FFF",
+                      border: 0,
+                      margin: "0 auto",
+                      maxWidth: 540,
+                      minWidth: 0,
+                      width: "100%",
+                    }}
                   >
-                    View this reel on Instagram
-                  </a>
-                </blockquote>
+                    <a
+                      href="https://www.instagram.com/reel/DUil_9xEiLQ/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      View this reel on Instagram
+                    </a>
+                  </blockquote>
+                </div>
               </div>
-            </div>
+            ) : (
+              <div className="mx-auto max-w-xl rounded-2xl border border-gray-200 bg-white p-8 shadow-sm">
+                <p className="mb-5 text-gray-600">Posts are loaded from Instagram, which may set its own cookies.</p>
+                <button type="button" onClick={() => setShowPosts(true)}
+                  className="min-h-11 rounded-full bg-[#063d3b] px-6 py-3 font-semibold text-white hover:bg-sea">
+                  Show Instagram posts
+                </button>
+              </div>
+            )}
           </motion.div>
         </div>
       </section>
 
       {/* Video Section */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-16 bg-[#f3f1ea]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.42 }}
             className="text-center mb-12"
           >
-            <h2 className="text-3xl md:text-4xl text-[#014D4E] mb-4">Travel Videos</h2>
+            <h2 className="text-3xl md:text-4xl text-forest mb-4">Travel Videos</h2>
             <p className="text-xl text-gray-600">Experience our journeys through videos</p>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {[1, 2].map((item) => (
-              <motion.div
-                key={item}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: item * 0.1 }}
-                className="aspect-video bg-gradient-to-br from-[#014D4E] to-[#0F766E] rounded-xl flex items-center justify-center text-white"
+            {reels.map((reel) => (
+              <a
+                key={reel.url}
+                href={reel.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group aspect-video bg-forest hover:bg-sea transition-colors rounded-2xl flex flex-col items-center justify-center gap-3 text-white text-center p-4"
               >
-                <div className="text-center">
-                  <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center mx-auto mb-4">
-                    <div className="w-0 h-0 border-l-8 border-l-white border-t-6 border-t-transparent border-b-6 border-b-transparent ml-1" />
-                  </div>
-                  <p className="text-lg">Travel Video {item}</p>
-                  <p className="text-sm text-gray-300 mt-2">View on Instagram</p>
-                </div>
-              </motion.div>
+                <Play className="w-14 h-14 rounded-full border border-white/50 p-4 fill-current" aria-hidden="true" />
+                <span className="text-lg">{reel.label}</span>
+                <span className="text-sm text-gray-200">Opens on Instagram</span>
+              </a>
             ))}
           </div>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 bg-gradient-to-r from-[#014D4E] to-[#0F766E] text-white">
+      <section className="py-16 bg-[#063d3b] text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.42 }}
           >
             <h2 className="text-3xl md:text-4xl mb-4">Want to Be Featured?</h2>
             <p className="text-xl mb-8 text-gray-200">
@@ -317,7 +327,7 @@ export function GalleryPage() {
               href="https://wa.me/917819812625"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center bg-[#FF6B35] text-white px-8 py-4 rounded-full text-lg hover:bg-[#ff5722] transition-colors"
+              className="inline-flex items-center bg-cta text-ink px-8 py-4 rounded-full text-lg hover:bg-cta-hover transition-colors"
             >
               Book Your Adventure
               <ArrowRight className="ml-2 w-5 h-5" />
@@ -325,7 +335,6 @@ export function GalleryPage() {
           </motion.div>
         </div>
       </section>
-    </div>
+    </ExplorerPage>
   );
 }
-

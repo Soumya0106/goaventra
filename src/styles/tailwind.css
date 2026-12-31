@@ -2,3 +2,18 @@
 @source '../**/*.{js,ts,jsx,tsx}';
 
 @import 'tw-animate-css';
+
+/* Premium Explorer tokens. Use these instead of one-off hex values. */
+@theme {
+  --color-forest: #063d3b;
+  --color-sea: #12605e;
+  --color-sunset: #f97345;
+  --color-cta: #ff895b;
+  --color-cta-hover: #ffa17d;
+  --color-ember: #a53c18;
+  --color-whatsapp: #17854a;
+  --color-whatsapp-dark: #116a3b; /* orange that passes contrast as text on ivory */
+  --color-ivory: #faf9f6;
+  --color-sand: #f3f1ea;
+  --color-ink: #192d2b;
+}
